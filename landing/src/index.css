@@ -250,6 +250,10 @@ a {
   flex: none;
   color: var(--on-dark);
 }
+.logo-img {
+  display: block;
+  flex: none;
+}
 .wordmark {
   font-family: var(--sans);
   font-style: italic;
@@ -1366,6 +1370,10 @@ a {
 @media (max-width: 520px) {
   .link-quiet {
     display: none;
+  }
+  .logo-img {
+    width: 159px;
+    height: 32px;
   }
   .wordmark {
     font-size: 1.1rem;

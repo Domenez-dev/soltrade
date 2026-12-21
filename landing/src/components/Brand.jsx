@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 
 // Simplified SVG version of the SolTrade mark (globe + road + parcel).
 // Swap for the client's vector logo once it is delivered.
+// The JPEG logo is 2215×447 (about 5:1): size is its height, width follows the ratio.
 export function BrandMark({ size = 40 }) {
   return (
-    <svg className="brand-mark" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+    /* <svg className="brand-mark" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
       <g fill="none" stroke="currentColor" strokeWidth="1.4" opacity="0.6">
         <circle cx="27" cy="20" r="15" />
         <ellipse cx="27" cy="20" rx="6.5" ry="15" />
@@ -14,7 +15,8 @@ export function BrandMark({ size = 40 }) {
       <path d="M4.5 42.5c9-3 15.5-7.5 18.5-16S32 11 44 9" fill="none" stroke="var(--cream)" strokeWidth="6" strokeLinecap="round" />
       <path d="M6 43c8-3 14-7 17-15.5S32.5 12.5 43.5 10.5" fill="none" stroke="var(--navy-900)" strokeWidth="1" strokeDasharray="2.4 2.4" />
       <rect x="40" y="1.5" width="6" height="6" fill="var(--cream)" />
-    </svg>
+    </svg>*/
+    <img className="logo-img" src={'https://i.imgur.com/vvM5uHx.jpeg'} width={Math.round((size * 2215) / 447)} height={size} alt="SolTrade" />
   )
 }
 
@@ -31,7 +33,7 @@ export function Logo({ href = '/' }) {
   return (
     <Link className="logo" to={href} aria-label="SolTrade, accueil">
       <BrandMark />
-      <Wordmark />
+      {/* <Wordmark />*/}
     </Link>
   )
 }
