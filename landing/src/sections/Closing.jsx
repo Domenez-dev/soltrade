@@ -63,7 +63,7 @@ export function Proof() {
           ))}
         </div>
         <div className="placeholder placeholder-logos" data-reveal>
-          [PLACEHOLDER: logos des partenaires, chambres de commerce ou associations professionnelles, uniquement avec
+          [logos des partenaires, chambres de commerce ou associations professionnelles, uniquement avec
           leur autorisation]
         </div>
       </div>
@@ -78,7 +78,7 @@ const faq = [
   },
   {
     q: 'Combien coûte SolTrade ?',
-    a: '[PLACEHOLDER: offre gratuite / abonnement / commission, à confirmer avant mise en ligne]',
+    a: '[offre gratuite / abonnement / commission, à confirmer avant mise en ligne]',
   },
   {
     q: 'SolTrade achète-t-il ou revend-il des produits ?',

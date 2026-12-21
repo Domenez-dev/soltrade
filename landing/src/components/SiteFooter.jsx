@@ -66,7 +66,7 @@ export function SiteFooter({ compact = false }) {
 
         <div className="footer-col footer-contact">
           <h2>Nous joindre</h2>
-          <p className="placeholder-inline">[PLACEHOLDER: e-mail, téléphone, adresse]</p>
+          <p className="placeholder-inline">email: contact@soltrade.fr</p>
           <nav aria-label="Langue" className="footer-lang">
             <a href="/" aria-current="true">
               FR
