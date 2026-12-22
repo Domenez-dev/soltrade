@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { images, src } from '../content/images.js'
+import { Partners } from './Partners.jsx'
 import { SIGNUP_URL, CONTACT_URL } from '../content/links.js'
 
-// Example testimonials for the demo. Replace them with real, consented quotes
+// Example testimonials. Replace them with real, consented quotes
 // (name, company, city, photo) before going live.
 const testimonials = [
   {
@@ -62,10 +63,7 @@ export function Proof() {
             </figure>
           ))}
         </div>
-        <div className="placeholder placeholder-logos" data-reveal>
-          [logos des partenaires, chambres de commerce ou associations professionnelles, uniquement avec
-          leur autorisation]
-        </div>
+        <Partners />
       </div>
     </section>
   )
@@ -75,10 +73,6 @@ const faq = [
   {
     q: 'Qui peut s’inscrire ?',
     a: 'Les producteurs agricoles, les exportateurs, et les prestataires dont le métier sert l’export : stockage, froid, transport, transit, emballage, certification.',
-  },
-  {
-    q: 'Combien coûte SolTrade ?',
-    a: '[offre gratuite / abonnement / commission, à confirmer avant mise en ligne]',
   },
   {
     q: 'SolTrade achète-t-il ou revend-il des produits ?',
@@ -145,7 +139,7 @@ function FaqItem({ item }) {
     <details ref={ref} className={open ? 'is-open' : undefined}>
       <summary onClick={toggle}>{item.q}</summary>
       <div className="faq-answer">
-        <p className={item.a.startsWith('[PLACEHOLDER') ? 'placeholder-inline' : undefined}>{item.a}</p>
+        <p>{item.a}</p>
       </div>
     </details>
   )

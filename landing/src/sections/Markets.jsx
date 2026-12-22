@@ -56,7 +56,7 @@ export function Markets() {
             ))}
           </ul>
           <p className="markets-more" data-reveal>
-            <Link to="/demo/client/actualites">Voir l’actualité dans la démo →</Link>
+            <Link to="/marche/actualites">Voir toute l’actualité →</Link>
           </p>
         </div>
       </div>

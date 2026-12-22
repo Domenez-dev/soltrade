@@ -9,7 +9,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
   const [notice, setNotice] = useState(false)
 
-  // No account backend yet: the form explains that and points to the demo
+  // No account backend yet: the form explains that and points to the open marketplace
   // instead of pretending to sign anyone in. Nothing typed here is stored or sent.
   function handleSubmit(e) {
     e.preventDefault()
@@ -69,15 +69,15 @@ export default function Login() {
             </button>
             {notice && (
               <p className="auth-notice" role="status">
-                La connexion aux comptes arrive bientôt. En attendant, découvrez la plateforme avec l’accès démo
+                La connexion aux comptes arrive bientôt. En attendant, continuez sans compte
                 ci-dessous.
               </p>
             )}
           </form>
 
           <div className="demo-access">
-            <h2 className="demo-title">Essayer sans compte</h2>
-            <button type="button" className="demo-option" onClick={() => navigate('/demo/client')}>
+            <h2 className="demo-title">Continuer sans compte</h2>
+            <button type="button" className="demo-option" onClick={() => navigate('/marche')}>
               <span className="demo-option-text">
                 <strong>Espace client</strong>
                 <span>Parcourez les produits et les prestataires comme un acheteur : recherche, filtres, demandes de devis.</span>

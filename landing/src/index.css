@@ -691,44 +691,6 @@ a {
   user-select: none;
 }
 
-/* Providers */
-.providers {
-  background: var(--cream);
-}
-.providers-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: center;
-}
-.providers-copy .section-title {
-  max-width: 18ch;
-}
-.providers-copy .section-lead {
-  max-width: 48ch;
-}
-.providers-media img {
-  width: 100%;
-  max-width: 440px;
-  margin-left: auto;
-  object-fit: cover;
-  border-radius: var(--r-lg);
-  background: var(--kraft-light);
-}
-.categories {
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.categories li {
-  padding: 0.45em 0.95em;
-  border: 1px solid rgba(33, 58, 92, 0.32);
-  border-radius: 999px;
-  background: var(--paper);
-  font-size: 0.95rem;
-}
-
 /* Markets */
 .markets-grid {
   display: grid;
@@ -956,15 +918,6 @@ a {
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.25rem;
 }
-.placeholder {
-  border: 2px dashed rgba(33, 58, 92, 0.38);
-  background: rgba(255, 255, 255, 0.35);
-  color: var(--ink-soft);
-  font-family: var(--mono);
-  font-size: 0.86rem;
-  line-height: 1.55;
-  padding: 1.5rem;
-}
 .testimonial {
   display: flex;
   flex-direction: column;
@@ -1034,22 +987,6 @@ a {
   font-size: 0.9rem;
   color: var(--ink-soft);
 }
-.placeholder-logos {
-  margin-top: 1.25rem;
-  min-height: 96px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-}
-.placeholder-inline {
-  font-family: var(--mono);
-  font-size: 0.85em;
-  color: var(--burgundy);
-  background: rgba(182, 58, 58, 0.07);
-  border: 1px dashed rgba(116, 48, 59, 0.45);
-  padding: 0.1em 0.4em;
-}
-
 /* FAQ */
 .faq-grid {
   display: grid;
@@ -1101,11 +1038,6 @@ a {
   padding-bottom: 1.3rem;
   max-width: 62ch;
   color: var(--ink-soft);
-}
-.faq-list details p.placeholder-inline {
-  display: inline-block;
-  margin-bottom: 1.3rem;
-  padding-bottom: 0.1em;
 }
 .faq-more {
   margin-top: 1.5rem;
@@ -1237,7 +1169,6 @@ a {
 @media (max-width: 900px) {
   .hero-top,
   .fit-inner,
-  .providers-grid,
   .markets-grid,
   .network-grid,
   .resources-grid,
@@ -1266,10 +1197,6 @@ a {
   .fit-title,
   .faq-grid .section-title {
     max-width: 20ch;
-  }
-  .providers-media img {
-    max-width: none;
-    aspect-ratio: 16 / 10 !important;
   }
   .assistant {
     margin-top: 0;

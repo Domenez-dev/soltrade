@@ -40,11 +40,6 @@ export const images = {
     id: '1689942010216-dc412bb1e7a9',
     alt: "Entrepôt logistique avec rayonnages de palettes et chariot élévateur",
   },
-  // Provider directory: the example "fiche" sits next to this.
-  coldRoom: {
-    id: '1771904866827-8850e545f415',
-    alt: 'Caisses de récolte blanches empilées dans un bâtiment de stockage',
-  },
   market: {
     id: '1724908097678-1cb50ee5e352',
     alt: 'Étals de fruits et légumes sur un marché de gros',

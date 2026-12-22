@@ -7,10 +7,10 @@ export default function ComingSoon() {
     <div className="soon">
       <Logo />
       <h1 className="soon-title">Cette page arrive bientôt.</h1>
-      <p>En attendant, vous pouvez parcourir la plateforme avec l’accès démo.</p>
+      <p>En attendant, vous pouvez parcourir le marché.</p>
       <div className="soon-actions">
-        <Link className="btn btn-primary" to="/demo/client">
-          Ouvrir l’espace client démo
+        <Link className="btn btn-primary" to="/marche">
+          Voir le marché
         </Link>
         <Link className="link-cue" to="/">
           Retour à l’accueil

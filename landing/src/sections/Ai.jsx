@@ -45,7 +45,7 @@ export function AiSection({ triggerRef }) {
         </div>
 
         <figure className="ai-example" data-reveal>
-          <figcaption>Exemple : une demande de prix reçue un soir</figcaption>
+          <figcaption>Une demande de prix reçue un soir</figcaption>
           <div className="ai-bubble ai-bubble-buyer">
             <p className="ai-bubble-who">Exportateur · 22:47</p>
             <p>Combien pour 20 palettes en chambre froide pendant 3 semaines ?</p>

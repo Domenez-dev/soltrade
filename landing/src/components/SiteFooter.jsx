@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom'
 import { Logo } from './Brand.jsx'
-import { SIGNUP_URL, CONTACT_URL, signupFor } from '../content/links.js'
+import { LangNav } from './LangNav.jsx'
+import { SIGNUP_URL, CONTACT_EMAIL, CONTACT_URL, WHATSAPP_NUMBER, WHATSAPP_URL, signupFor } from '../content/links.js'
 
 const columns = [
   {
     title: 'La plateforme',
     links: [
-      ['Marché des produits', '/demo/client'],
-      ['Annuaire des prestataires', '/demo/client?onglet=prestataires'],
-      ['Actualité agricole', '/demo/client/actualites'],
-      ['Forum', '/demo/client/forum'],
+      ['Marché des produits', '/marche'],
+      ['Annuaire des prestataires', '/marche?onglet=prestataires'],
+      ['Actualité agricole', '/marche/actualites'],
+      ['Forum', '/marche/forum'],
       ['Espace ressources', '/ressources'],
     ],
   },
@@ -19,7 +20,7 @@ const columns = [
       ['Producteurs', signupFor('producteur')],
       ['Exportateurs', signupFor('exportateur')],
       ['Prestataires', signupFor('prestataire')],
-      ['Importateurs (bientôt)', '/demo/importateur'],
+      ['Importateurs (bientôt)', '/importateurs'],
     ],
   },
   {
@@ -28,7 +29,7 @@ const columns = [
       ['À propos', '/a-propos'],
       ['Questions fréquentes', '/#faq'],
       ['Contact', CONTACT_URL],
-      ['Essayer la démo', '/connexion'],
+      ['Se connecter', '/connexion'],
     ],
   },
 ]
@@ -66,18 +67,18 @@ export function SiteFooter({ compact = false }) {
 
         <div className="footer-col footer-contact">
           <h2>Nous joindre</h2>
-          <p className="placeholder-inline">email: contact@soltrade.fr</p>
-          <nav aria-label="Langue" className="footer-lang">
-            <a href="/" aria-current="true">
-              FR
-            </a>
-            <a href="/ar" lang="ar">
-              العربية
-            </a>
-            <a href="/en" lang="en">
-              EN
-            </a>
-          </nav>
+          <ul>
+            <li>
+              <a href={CONTACT_URL}>{CONTACT_EMAIL}</a>
+            </li>
+            <li>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                WhatsApp : <span className="nowrap">{WHATSAPP_NUMBER}</span>
+              </a>
+            </li>
+          </ul>
+          {/* The landing page has the languages in its header. */}
+          {compact && <LangNav className="footer-lang" />}
         </div>
       </div>
 

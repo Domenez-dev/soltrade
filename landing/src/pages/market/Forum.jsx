@@ -6,7 +6,7 @@ import { Avatar } from '../../demo/Cards.jsx'
 import { AiTag } from '../../ai/Assistant.jsx'
 import { useMarket } from './context.js'
 
-const ME = { name: 'Client démo', role: 'Acheteur', city: 'Alger' }
+const ME = { name: 'Mon compte', role: 'Acheteur', city: 'Alger' }
 
 function NewThread({ onCreate, onCancel }) {
   return (
@@ -127,7 +127,7 @@ export function ForumList() {
                       {t.group && <span className="type-tag t-green">Groupe · {t.group.members} membres</span>}
                     </p>
                     <h2 className="thread-title">
-                      <Link to={`/demo/client/forum/${t.id}`}>{t.title}</Link>
+                      <Link to={`/marche/forum/${t.id}`}>{t.title}</Link>
                     </h2>
                     <p className="thread-ai">
                       <AiTag>Résumé IA</AiTag> {t.summary[0]}
@@ -162,7 +162,7 @@ export function ForumThread() {
       <main className="page">
         <div className="app-wide">
           <p className="page-lead">Cette discussion n’existe pas.</p>
-          <Link to="/demo/client/forum">← Retour au forum</Link>
+          <Link to="/marche/forum">← Retour au forum</Link>
         </div>
       </main>
     )
@@ -174,7 +174,7 @@ export function ForumThread() {
     <main className="page">
       <div className="app-wide thread-page">
         <div className="thread-content">
-          <Link className="back" to="/demo/client/forum">
+          <Link className="back" to="/marche/forum">
             ← Forum
           </Link>
           <p className="thread-meta">
@@ -234,7 +234,7 @@ export function ForumThread() {
               <ul className="related">
                 {related.map((r) => (
                   <li key={r.id}>
-                    <Link to={`/demo/client/forum/${r.id}`}>{r.title}</Link>
+                    <Link to={`/marche/forum/${r.id}`}>{r.title}</Link>
                     <span>
                       {r.posts.length - 1} réponses · {r.lastActivity}
                     </span>

@@ -2,6 +2,7 @@
 // data (no model is called), so the demo works offline and stays predictable.
 // The production assistant would call the AI service with the same inputs.
 
+import { CONTACT_URL } from '../content/links.js'
 import { products, providers, CURRENCY } from '../demo/data.js'
 import { prices, commodities, fairs, articles } from '../demo/news.js'
 import { threads } from '../demo/forum.js'
@@ -73,13 +74,13 @@ export function reply(input, context = 'market') {
       const items = articles.slice(0, 3)
       return {
         text: `L’essentiel de l’actualité agricole :\n${items.map((a) => `• ${a.summary}`).join('\n')}`,
-        links: [{ to: '/demo/client/actualites', label: 'Ouvrir l’actualité agricole' }],
+        links: [{ to: '/marche/actualites', label: 'Ouvrir l’actualité agricole' }],
       }
     }
     const th = threads[0]
     return {
       text: `Résumé de « ${th.title} » (${th.posts.length} messages) :\n${th.summary.map((s) => `• ${s}`).join('\n')}`,
-      links: [{ to: `/demo/client/forum/${th.id}`, label: 'Lire la discussion' }],
+      links: [{ to: `/marche/forum/${th.id}`, label: 'Lire la discussion' }],
     }
   }
 
@@ -120,7 +121,7 @@ export function reply(input, context = 'market') {
       const label = row ? `${row.product} à ${row.market}` : `${com.name} (${com.place})`
       return {
         text: `${label} : ${fmt(hit.price)} ${hit.unit}, ${hit.change >= 0 ? 'en hausse' : 'en baisse'} de ${fmt(Math.abs(hit.change))} % sur la semaine.`,
-        links: [{ to: '/demo/client/actualites', label: 'Voir tous les cours' }],
+        links: [{ to: '/marche/actualites', label: 'Voir tous les cours' }],
       }
     }
   }
@@ -128,14 +129,14 @@ export function reply(input, context = 'market') {
   if (has(t, 'salon', 'foire', 'evenement')) {
     return {
       text: `Prochains salons et foires :\n${fairs.slice(0, 3).map((f) => `• ${f.day} ${f.month} : ${f.name}, ${f.city}`).join('\n')}`,
-      links: [{ to: '/demo/client/actualites', label: 'Voir le calendrier' }],
+      links: [{ to: '/marche/actualites', label: 'Voir le calendrier' }],
     }
   }
 
   if (has(t, 'forum', 'discussion', 'groupe')) {
     return {
       text: 'Discussions actives en ce moment :',
-      links: threads.slice(0, 3).map((th) => ({ to: `/demo/client/forum/${th.id}`, label: th.title })),
+      links: threads.slice(0, 3).map((th) => ({ to: `/marche/forum/${th.id}`, label: th.title })),
     }
   }
 
@@ -182,7 +183,7 @@ function landingReply(t) {
   if (/\bia\b/.test(t) || has(t, 'intelligence', 'assistant', 'automatique')) {
     return {
       text: 'L’IA de SolTrade fait quatre choses :\n• elle répond à vos questions à toute heure (c’est moi) ;\n• elle résume les annonces, les discussions du forum et l’actualité ;\n• elle répond automatiquement aux demandes de prix pour les vendeurs, à partir de leurs tarifs ;\n• elle vous recommande des lots, des prestataires et des partenaires selon votre activité.',
-      links: [{ to: '/demo/client', label: 'L’essayer dans la démo' }],
+      links: [{ to: '/marche', label: 'Voir le marché' }],
     }
   }
   if (has(t, 'marche', 'comment', 'fonctionne')) {
@@ -193,8 +194,8 @@ function landingReply(t) {
   }
   if (has(t, 'froid', 'frigo', 'transport', 'transit', 'prestataire', 'emballage')) {
     return {
-      text: 'L’annuaire classe les prestataires par métier : chambres froides, transport frigorifique, transit, fret, emballage, contrôle qualité. Chaque fiche donne capacité, températures, localisation et tarifs. Essayez la recherche dans la démo :',
-      links: [{ to: '/demo/client?onglet=prestataires', label: 'Voir les prestataires (démo)' }],
+      text: 'L’annuaire classe les prestataires par métier : chambres froides, transport frigorifique, transit, fret, emballage, contrôle qualité. Chaque fiche donne capacité, températures, localisation et tarifs. Essayez la recherche :',
+      links: [{ to: '/marche?onglet=prestataires', label: 'Voir les prestataires' }],
     }
   }
   if (has(t, 'document', 'export', 'certificat', 'debut')) {
@@ -203,7 +204,7 @@ function landingReply(t) {
     }
   }
   if (has(t, 'prix', 'tarif', 'cout', 'gratuit', 'abonnement')) {
-    return { text: 'Les offres et tarifs de SolTrade vous sont communiqués par l’équipe. Écrivez-nous depuis la page contact.', links: [{ to: '/contact', label: 'Contacter l’équipe' }] }
+    return { text: 'Les offres et tarifs de SolTrade vous sont communiqués par l’équipe. Écrivez-nous à contact@soltrade.dz.', links: [{ to: CONTACT_URL, label: 'Contacter l’équipe' }] }
   }
   if (has(t, 'langue', 'arabe', 'anglais')) {
     return { text: 'La plateforme fonctionne en français, en arabe et en anglais, et l’IA traduit vos annonces et vos messages.' }
@@ -212,8 +213,8 @@ function landingReply(t) {
     return {
       text: 'Dans votre espace : l’actualité agricole (prix, bourse de marchandises, salons et foires, lois et réglementation, nouveaux produits) et un forum pour échanger entre professionnels.',
       links: [
-        { to: '/demo/client/actualites', label: 'Actualité agricole (démo)' },
-        { to: '/demo/client/forum', label: 'Forum (démo)' },
+        { to: '/marche/actualites', label: 'Actualité agricole' },
+        { to: '/marche/forum', label: 'Forum' },
       ],
     }
   }
@@ -223,6 +224,6 @@ function landingReply(t) {
   return {
     text: 'Je transmets votre question à l’équipe SolTrade. En attendant, vous pouvez :',
     suggestions: LANDING_SUGGESTIONS,
-    links: [{ to: '/demo/client', label: 'Essayer la démo' }],
+    links: [{ to: '/marche', label: 'Voir le marché' }],
   }
 }

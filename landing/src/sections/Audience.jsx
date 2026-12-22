@@ -118,7 +118,8 @@ export function Audience() {
     )
 
     outImg.finished.finally(() => {
-      setLeaving(null)
+      // Hide the old slide before dropping its animation, or it flashes back at full opacity for a frame.
+      flushSync(() => setLeaving(null))
       ;[imgOut, imgIn, texts.current[from], texts.current[to]].forEach((el) =>
         el.getAnimations().forEach((an) => an.cancel()),
       )

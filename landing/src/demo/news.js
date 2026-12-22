@@ -9,6 +9,15 @@ export const NEWS_TYPES = [
   'Nouveaux produits',
 ]
 
+// Tag colour of each type (see .type-tag in theme.css).
+export const TYPE_CLASS = {
+  'Prix et cours': 't-red',
+  'Bourse de marchandises': 't-navy',
+  'Salons et foires': 't-kraft',
+  'Lois et réglementation': 't-burgundy',
+  'Nouveaux produits': 't-green',
+}
+
 // Indicative wholesale prices on destination markets (fictional).
 export const prices = [
   { product: 'Tomate ronde', market: 'Marseille', price: 1.18, unit: '€/kg', change: 4.2 },
@@ -38,6 +47,7 @@ export const fairs = [
 export const articles = [
   {
     id: 'a1',
+    image: '1656567229591-72a12a4cb0d6',
     type: 'Lois et réglementation',
     date: '18 déc. 2026',
     title: 'Union européenne : nouvelles limites de résidus pour deux fongicides sur agrumes',
@@ -46,6 +56,7 @@ export const articles = [
   },
   {
     id: 'a2',
+    image: '1594002348772-bc0cb57ade8b',
     type: 'Nouveaux produits',
     date: '15 déc. 2026',
     title: 'Les barquettes compostables gagnent les rayons de fruits rouges',
@@ -54,6 +65,7 @@ export const articles = [
   },
   {
     id: 'a3',
+    image: '1524593166156-312f362cada0',
     type: 'Prix et cours',
     date: '14 déc. 2026',
     title: 'Tomate : les prix remontent sur les marchés du sud de l’Europe',
@@ -62,6 +74,7 @@ export const articles = [
   },
   {
     id: 'a4',
+    image: '1562892302-97faedd66f1c',
     type: 'Lois et réglementation',
     date: '10 déc. 2026',
     title: 'Certificat phytosanitaire électronique : généralisation prévue au premier semestre',
@@ -70,6 +83,7 @@ export const articles = [
   },
   {
     id: 'a5',
+    image: '1474979266404-7eaacbcd87c5',
     type: 'Bourse de marchandises',
     date: '9 déc. 2026',
     title: 'Huile d’olive : les cours se raffermissent avant la fin de récolte',
@@ -78,6 +92,7 @@ export const articles = [
   },
   {
     id: 'a6',
+    image: '1775314054195-85f31de0c944',
     type: 'Salons et foires',
     date: '5 déc. 2026',
     title: 'Rencontres européennes du fruit et légume frais : inscriptions ouvertes pour le pavillon export',

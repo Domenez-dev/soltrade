@@ -1,15 +1,7 @@
 import { useState } from 'react'
-import { NEWS_TYPES, prices, commodities, fairs, articles } from '../../demo/news.js'
+import { NEWS_TYPES, TYPE_CLASS, prices, commodities, fairs, articles } from '../../demo/news.js'
 import { fmt } from '../../demo/catalog.js'
 import { AiTag } from '../../ai/Assistant.jsx'
-
-const TYPE_CLASS = {
-  'Prix et cours': 't-red',
-  'Bourse de marchandises': 't-navy',
-  'Salons et foires': 't-kraft',
-  'Lois et réglementation': 't-burgundy',
-  'Nouveaux produits': 't-green',
-}
 
 function Change({ value }) {
   const up = value >= 0

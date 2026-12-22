@@ -8,7 +8,7 @@ import { threads as seedThreads } from '../../demo/forum.js'
 import { Drawer, ProductDetail, ProviderDetail, RequestsList } from '../../demo/Detail.jsx'
 import { MarketContext } from './context.js'
 
-const FAV_KEY = 'soltrade-demo-favoris'
+const FAV_KEY = 'soltrade-favoris'
 
 function useFavorites() {
   const [favs, setFavs] = useState(() => {
@@ -31,7 +31,7 @@ function useFavorites() {
   return [favs, toggleFav]
 }
 
-const ROOT = '/demo/client'
+const ROOT = '/marche'
 
 export default function MarketLayout() {
   const location = useLocation()
@@ -49,7 +49,7 @@ export default function MarketLayout() {
   const [threads, setThreads] = useState(seedThreads)
 
   useEffect(() => {
-    document.title = 'Espace client (démo) · SolTrade'
+    document.title = 'Espace client · SolTrade'
     // The app UI runs on a smaller type scale than the landing page (see .is-app in theme.css).
     document.documentElement.classList.add('is-app')
     return () => document.documentElement.classList.remove('is-app')
@@ -164,9 +164,9 @@ export default function MarketLayout() {
               </button>
               <span className="app-user">
                 <span className="app-avatar" aria-hidden="true">
-                  CD
+                  MC
                 </span>
-                <span className="app-user-name">Client démo</span>
+                <span className="app-user-name">Mon compte</span>
               </span>
               <Link className="app-exit" to="/connexion">
                 Quitter
@@ -186,12 +186,6 @@ export default function MarketLayout() {
             </div>
           </nav>
         </header>
-
-        <p className="demo-strip">
-          <span className="app-wide">
-            Espace client en démonstration : les entreprises, les volumes, les prix et les discussions sont fictifs.
-          </span>
-        </p>
 
         <Outlet />
 

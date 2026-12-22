@@ -422,13 +422,6 @@ select:focus {
   text-underline-offset: 3px;
 }
 
-.demo-strip {
-  background: var(--kraft-light);
-  color: var(--navy-900);
-  font-size: 0.88rem;
-  padding: 0.5rem 0;
-}
-
 .app-head {
   display: flex !important;
   flex-wrap: wrap;
@@ -1047,12 +1040,6 @@ select:focus {
   gap: 0.5rem;
   justify-items: start;
 }
-.request-demo {
-  font-size: 0.85rem;
-  font-style: italic;
-  color: var(--ink-soft);
-}
-
 .requests {
   margin-top: 1.25rem;
   display: grid;

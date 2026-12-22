@@ -1,4 +1,5 @@
 import { Logo, Postmark } from '../components/Brand.jsx'
+import { LangNav } from '../components/LangNav.jsx'
 import { images, src } from '../content/images.js'
 import { Link } from 'react-router-dom'
 import { SIGNUP_URL, LOGIN_URL } from '../content/links.js'
@@ -13,8 +14,10 @@ export function Header() {
             Se connecter
           </Link>
           <a className="btn btn-primary btn-small" href={SIGNUP_URL}>
-            Créer mon profil
+            <span className="cta-long">Créer mon profil</span>
+            <span className="cta-short">S’inscrire</span>
           </a>
+          <LangNav />
         </div>
       </div>
     </header>

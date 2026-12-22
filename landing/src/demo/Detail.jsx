@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { SIGNUP_URL } from '../content/links.js'
 import { src } from '../content/images.js'
 import { CURRENCY } from './data.js'
 import { estimate, fmt, minQty, plural, tariffLabel } from './catalog.js'
@@ -100,7 +102,6 @@ function RequestForm({ to, itemId, kinds, defaults, onSend }) {
             <AiMark size={14} /> L’assistant de {to} prépare une réponse…
           </p>
         )}
-        <p className="request-demo">Démo : rien n’a été réellement envoyé.</p>
         <button type="button" className="btn-ghost" onClick={() => setSent(null)}>
           Envoyer une autre demande
         </button>
@@ -142,11 +143,11 @@ function RequestForm({ to, itemId, kinds, defaults, onSend }) {
   )
 }
 
-function MiniList({ title, items, onOpenItem }) {
+export function MiniList({ title, items, onOpenItem, tag = 'Recommandé' }) {
   return (
     <section className="mini">
       <h3 className="detail-h3">
-        {title} <AiTag>Recommandé</AiTag>
+        {title} {tag && <AiTag>{tag}</AiTag>}
       </h3>
       <ul className="mini-list">
         {items.map(({ item, reason, kind }) => (
@@ -165,6 +166,24 @@ function MiniList({ title, items, onOpenItem }) {
         ))}
       </ul>
     </section>
+  )
+}
+
+// Shown instead of the request form outside the client space (no onSend): contacting needs an account.
+function SignupToContact({ to }) {
+  return (
+    <div className="request">
+      <h3 className="detail-h3">Contacter {to}</h3>
+      <p>Créez votre profil pour envoyer une demande de devis ou de renseignements.</p>
+      <div className="signup-actions">
+        <Link className="btn btn-primary" to={SIGNUP_URL}>
+          Créer mon profil
+        </Link>
+        <Link className="link-arrow" to="/marche">
+          Voir le marché <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </div>
   )
 }
 
@@ -297,7 +316,7 @@ export function ProviderDetail({ provider: s, fav, onFav, onSend }) {
         </p>
         <div className="detail-title-row">
           <h2 className="detail-title">{s.name}</h2>
-          <FavButton active={fav} onClick={onFav} label={s.name} />
+          {onFav && <FavButton active={fav} onClick={onFav} label={s.name} />}
         </div>
         <p className="detail-sub">{s.summary}</p>
       </header>
@@ -313,25 +332,29 @@ export function ProviderDetail({ provider: s, fav, onFav, onSend }) {
       {s.tariff && (
         <PriceEstimator provider={s} qty={qty} setQty={setQty} duration={duration} setDuration={setDuration} />
       )}
-      <RequestForm
-        key={`${qty}-${duration}`}
-        to={s.name}
-        itemId={s.id}
-        kinds={['Devis', 'Renseignements']}
-        defaults={{
-          fields: [
-            {
-              name: 'quantite',
-              label: 'Quantité',
-              value: unit ? `${qty} ${plural(unit, qty)}${s.tariff.duration ? `, ${duration} ${plural(s.tariff.duration, duration)}` : ''}` : '',
-              required: true,
-            },
-            { name: 'date', label: 'À partir du', type: 'date' },
-          ],
-          message: `Bonjour, je souhaite un devis pour ${s.category.toLowerCase()}. Pouvez-vous me confirmer vos disponibilités ?`,
-        }}
-        onSend={(data) => onSend({ item: s.category, to: s.name, ...data })}
-      />
+      {onSend ? (
+        <RequestForm
+          key={`${qty}-${duration}`}
+          to={s.name}
+          itemId={s.id}
+          kinds={['Devis', 'Renseignements']}
+          defaults={{
+            fields: [
+              {
+                name: 'quantite',
+                label: 'Quantité',
+                value: unit ? `${qty} ${plural(unit, qty)}${s.tariff.duration ? `, ${duration} ${plural(s.tariff.duration, duration)}` : ''}` : '',
+                required: true,
+              },
+              { name: 'date', label: 'À partir du', type: 'date' },
+            ],
+            message: `Bonjour, je souhaite un devis pour ${s.category.toLowerCase()}. Pouvez-vous me confirmer vos disponibilités ?`,
+          }}
+          onSend={(data) => onSend({ item: s.category, to: s.name, ...data })}
+        />
+      ) : (
+        <SignupToContact to={s.name} />
+      )}
     </article>
   )
 }

@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Header, Hero } from '../sections/Hero.jsx'
 import { Audience, FitCheck } from '../sections/Audience.jsx'
 import { Steps } from '../sections/Steps.jsx'
-import { Providers } from '../sections/Providers.jsx'
 import { Markets } from '../sections/Markets.jsx'
 import { Network } from '../sections/Network.jsx'
 import { Resources } from '../sections/Resources.jsx'
 import { Proof, Faq, Closing } from '../sections/Closing.jsx'
+import { NewsCarousel } from '../sections/NewsCarousel.jsx'
+import { Showcase } from '../sections/Showcase.jsx'
 import { AiSection } from '../sections/Ai.jsx'
 import { SiteFooter } from '../components/SiteFooter.jsx'
 import { Assistant } from '../ai/Assistant.jsx'
@@ -79,11 +80,12 @@ export default function Landing() {
       <Header />
       <main id="main">
         <Hero />
+        <NewsCarousel />
+        <AiSection triggerRef={aiTrigger} />
+        <Showcase />
         <Audience />
         <FitCheck />
         <Steps />
-        <Providers />
-        <AiSection triggerRef={aiTrigger} />
         <Markets />
         <Network />
         <Resources />

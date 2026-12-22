@@ -29,8 +29,8 @@ export function Network() {
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <Link className="link-cue" to="/demo/client/forum">
-            Voir le forum dans la démo →
+          <Link className="link-cue" to="/marche/forum">
+            Voir le forum →
           </Link>
         </div>
       </div>

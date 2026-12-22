@@ -99,7 +99,7 @@ export function Assistant({ context = 'market', onOpenItem, open: openProp, onOp
           </span>
           <div>
             <p className="ai-head-title">Assistant SolTrade</p>
-            <p className="ai-head-sub">Répond à toute heure · version démo</p>
+            <p className="ai-head-sub">Répond à toute heure</p>
           </div>
           <button type="button" className="ai-close" onClick={() => setOpen(false)} aria-label="Fermer l’assistant">
             ×
