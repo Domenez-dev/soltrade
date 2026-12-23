@@ -1,10 +1,11 @@
+import { Photo } from '../Photo.jsx'
 import { src, srcSet } from '../../content/images.js'
 import { fmt, tariffLabel } from '../../lib/catalog.js'
 import { initials, avatarColor } from '../../pages/market/context.js'
 
 function CardImage({ id, alt }) {
   return (
-    <img
+    <Photo
       className="card-img"
       src={src(id, 640, 480)}
       srcSet={srcSet(id, [360, 480, 640], 4 / 3)}

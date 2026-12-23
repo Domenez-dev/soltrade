@@ -1,6 +1,6 @@
 // Demo assistant: intent rules over the demo data. Called only by services/ai.ts.
 import { CONTACT_URL } from '../content/links.js'
-import { CURRENCY, normalize, productText, providerText, estimate, fmt, fmtDay, fmtMonth, plural, minQty } from '../lib/catalog.js'
+import { CURRENCY, normalize, productText, providerText, estimate, fmt, fmtDay, fmtMonth, matches, plural, minQty } from '../lib/catalog.js'
 import { getArticles, getCommodities, getFairs, getMarketPrices, getProducts, getProviders, getThreads } from '../services/db.ts'
 import { LANDING_SUGGESTIONS, MARKET_SUGGESTIONS } from './suggestions.js'
 
@@ -30,8 +30,41 @@ const PROVIDER_WORDS = {
 }
 
 function findProviderCategory(t) {
-  for (const [cat, words] of Object.entries(PROVIDER_WORDS)) if (has(t, ...words)) return normalize(cat)
-  return null
+  // Most words in common wins, so « camion frigorifique » is transport, not cold storage.
+  let best = null
+  let top = 0
+  for (const [cat, words] of Object.entries(PROVIDER_WORDS)) {
+    const hits = words.filter((w) => t.includes(w)).length
+    if (hits > top) {
+      best = normalize(cat)
+      top = hits
+    }
+  }
+  return best
+}
+
+// Landing search bar: plain words → { type, query } for the marketplace search,
+// which needs every word of the query to match.
+export function interpret(input) {
+  const t = normalize(input)
+  const category = findProviderCategory(t)
+  if (category) {
+    const pool = getProviders().filter((s) => normalize(s.category) === category)
+    if (pool.length) {
+      const near = pool.find((s) => t.includes(normalize(s.city)))
+      return { type: 'prestation', query: near ? `${near.category} ${near.city}` : pool[0].category }
+    }
+  }
+
+  const words = keywords(t).map((w) => w.replace(/s$/, ''))
+  const products = getProducts()
+  const named = words.filter((w) => products.some((p) => normalize(`${p.name} ${p.category}`).includes(w)))
+  const details = words.filter((w) =>
+    products.some((p) => normalize([p.region, p.city, ...p.certifications].join(' ')).includes(w)),
+  )
+  const full = [...new Set([...named, ...details])].join(' ')
+  const found = products.some((p) => matches(productText(p), full))
+  return { type: 'produit', query: (found ? full : named[0]) || words.join(' ') }
 }
 
 const productLink = (p) => ({ kind: 'product', id: p.id, label: p.name, meta: `${fmt(p.quantity)} t · ${p.city}` })
@@ -59,13 +92,13 @@ export function reply(input, context = 'market') {
       const items = getArticles().slice(0, 3)
       return {
         text: `L’essentiel de l’actualité agricole :\n${items.map((a) => `• ${a.summary}`).join('\n')}`,
-        links: [{ to: '/marche/actualites', label: 'Ouvrir l’actualité agricole' }],
+        links: [{ to: '/actualites', label: 'Ouvrir l’actualité agricole' }],
       }
     }
     const th = getThreads()[0]
     return {
       text: `Résumé de « ${th.title} » (${th.posts.length} messages) :\n${th.summary.map((s) => `• ${s}`).join('\n')}`,
-      links: [{ to: `/marche/forum/${th.id}`, label: 'Lire la discussion' }],
+      links: [{ to: `/forum/${th.id}`, label: 'Lire la discussion' }],
     }
   }
 
@@ -106,7 +139,7 @@ export function reply(input, context = 'market') {
       const label = row ? `${row.product} à ${row.market}` : `${com.name} (${com.place})`
       return {
         text: `${label} : ${fmt(hit.price)} ${hit.unit}, ${hit.change >= 0 ? 'en hausse' : 'en baisse'} de ${fmt(Math.abs(hit.change))} % sur la semaine.`,
-        links: [{ to: '/marche/actualites', label: 'Voir tous les cours' }],
+        links: [{ to: '/actualites', label: 'Voir tous les cours' }],
       }
     }
   }
@@ -114,14 +147,14 @@ export function reply(input, context = 'market') {
   if (has(t, 'salon', 'foire', 'evenement')) {
     return {
       text: `Prochains salons et foires :\n${getFairs().slice(0, 3).map((f) => `• ${fmtDay(f.starts_on)} ${fmtMonth(f.starts_on)} : ${f.name}, ${f.city}`).join('\n')}`,
-      links: [{ to: '/marche/actualites', label: 'Voir le calendrier' }],
+      links: [{ to: '/actualites', label: 'Voir le calendrier' }],
     }
   }
 
   if (has(t, 'forum', 'discussion', 'groupe')) {
     return {
       text: 'Discussions actives en ce moment :',
-      links: getThreads().slice(0, 3).map((th) => ({ to: `/marche/forum/${th.id}`, label: th.title })),
+      links: getThreads().slice(0, 3).map((th) => ({ to: `/forum/${th.id}`, label: th.title })),
     }
   }
 
@@ -196,10 +229,10 @@ function landingReply(t) {
   }
   if (has(t, 'actu', 'salon', 'foire', 'loi', 'bourse', 'forum')) {
     return {
-      text: 'Dans votre espace : l’actualité agricole (prix, bourse de marchandises, salons et foires, lois et réglementation, nouveaux produits) et un forum pour échanger entre professionnels.',
+      text: 'En accès libre : l’actualité agricole (prix, bourse de marchandises, salons et foires, lois et réglementation, nouveaux produits) et un forum pour échanger entre professionnels.',
       links: [
-        { to: '/marche/actualites', label: 'Actualité agricole' },
-        { to: '/marche/forum', label: 'Forum' },
+        { to: '/actualites', label: 'Actualité agricole' },
+        { to: '/forum', label: 'Forum' },
       ],
     }
   }

@@ -13,7 +13,7 @@ function initials(name) {
 
 export function Proof() {
   return (
-    <section className="section proof" aria-labelledby="proof-title">
+    <section id="temoignages" className="section proof" aria-labelledby="proof-title">
       <div className="container">
         <h2 id="proof-title" className="section-title" data-reveal>
           Ils sont déjà sur la route.

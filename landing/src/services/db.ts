@@ -24,7 +24,9 @@ import type {
 export const getCurrentUser = (): Profile => mock.currentUser
 export const getProducts = (): Product[] => mock.products
 export const getProviders = (): Provider[] => mock.providers
-export const getArticles = (): Article[] => mock.articles
+export const getArticles = (): Article[] =>
+  [...mock.articles].sort((a, b) => b.published_on.localeCompare(a.published_on))
+export const getArticle = (id: string): Article | undefined => mock.articles.find((a) => a.id === id)
 export const getMarketPrices = (): MarketPrice[] => mock.marketPrices
 export const getCommodities = (): Commodity[] => mock.commodities
 export const getFairs = (): Fair[] => mock.fairs
@@ -35,10 +37,17 @@ const withAuthor = <T extends { author_id: string }>(row: T): T & { author: Prof
   author: mock.profiles.find((p) => p.id === row.author_id)!,
 })
 
+// Demo tables that visitors can add to. Kept until the page is reloaded.
+const threads = [...mock.forumThreads]
+const posts = [...mock.forumPosts]
+const requests: QuoteRequest[] = []
+
+export const getRequests = (): QuoteRequest[] => [...requests]
+
 export const getThreads = (): ThreadWithPosts[] =>
-  mock.forumThreads.map((t) => ({
+  threads.map((t) => ({
     ...withAuthor(t),
-    posts: mock.forumPosts.filter((p) => p.thread_id === t.id).map(withAuthor),
+    posts: posts.filter((p) => p.thread_id === t.id).map(withAuthor),
   }))
 
 // ---------- Writes ----------
@@ -47,7 +56,14 @@ const newId = (prefix: string) => `${prefix}-${Date.now()}`
 const now = () => new Date().toISOString()
 
 export async function createRequest(input: NewQuoteRequest): Promise<QuoteRequest> {
-  return { ...input, id: newId('r'), auto_reply: null, created_at: now() }
+  const request = { ...input, id: newId('r'), auto_reply: null, created_at: now() }
+  requests.unshift(request)
+  return request
+}
+
+export async function saveAutoReply(requestId: string, auto_reply: string): Promise<void> {
+  const i = requests.findIndex((r) => r.id === requestId)
+  if (i >= 0) requests[i] = { ...requests[i], auto_reply }
 }
 
 export async function createPost(threadId: string, text: string): Promise<PostWithAuthor> {
@@ -58,6 +74,7 @@ export async function createPost(threadId: string, text: string): Promise<PostWi
     text,
     created_at: now(),
   }
+  posts.push(post)
   return withAuthor(post)
 }
 
@@ -70,6 +87,7 @@ export async function createThread({ title, category, text }: NewThread): Promis
     summary: ['Nouvelle discussion, en attente de réponses.'],
     group_members: null,
   }
+  threads.unshift(thread)
   return { ...withAuthor(thread), posts: [await createPost(thread.id, text)] }
 }
 

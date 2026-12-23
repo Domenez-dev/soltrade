@@ -27,7 +27,7 @@ export function summarizeNews({ prices, commodities, fairs }) {
     `Tomate en hausse de ${fmt(tomato.change)} % à ${tomato.market}, clémentine en léger recul à ${clementine.market}.`,
     `Huile d’olive : les cours progressent de ${fmt(oil.change)} % en une semaine.`,
     'Réglementation : nouvelles limites de résidus sur agrumes et certificat phytosanitaire électronique.',
-    `Prochain salon : ${fair.name}, ${fair.city}, le ${fmtDay(fair.starts_on)} ${fmtMonth(fair.starts_on)}.`,
+    `Prochain salon : ${fair.name}, ${fair.city}, le ${fmtDay(fair.starts_on)} ${fmtMonth(fair.starts_on)}`,
   ]
 }
 

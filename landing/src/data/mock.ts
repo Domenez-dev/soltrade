@@ -722,7 +722,19 @@ export const articles: Article[] = [
     type: 'Lois et réglementation',
     title: 'Union européenne : nouvelles limites de résidus pour deux fongicides sur agrumes',
     summary: 'Les limites maximales baissent à partir de juillet 2027. Les lots récoltés après cette date devront être analysés selon les nouveaux seuils.',
-    body: 'Le règlement révise à la baisse les limites maximales de résidus pour deux fongicides utilisés en post-récolte sur les agrumes. Une période de transition s’applique aux produits mis sur le marché avant juillet 2027. Les exportateurs sont invités à vérifier leurs programmes de traitement avec leurs producteurs et à planifier des analyses multi-résidus avant chaque expédition.',
+    body: `Le règlement révise à la baisse les limites maximales de résidus pour deux fongicides utilisés en post-récolte sur les agrumes. Une période de transition s’applique aux produits mis sur le marché avant juillet 2027.
+
+## Ce qui change pour les exportateurs
+
+Les lots récoltés après l’entrée en vigueur seront contrôlés selon les nouveaux seuils. Un traitement conforme cette année peut donc devenir un motif de refus à l’arrivée la saison prochaine, même si la pratique n’a pas changé.
+
+![Une analyse multi-résidus avant chaque expédition limite le risque de refus.](1684259498900-afdea87b1a97)
+
+## Comment s’y préparer
+
+Les exportateurs sont invités à vérifier leurs programmes de traitement avec leurs producteurs et à planifier des analyses multi-résidus avant chaque expédition. Mieux vaut le faire avant le début de campagne, quand les laboratoires ont encore de la place.
+
+> Le registre des traitements reste la première pièce demandée en cas de contrôle.`,
     image: '1656567229591-72a12a4cb0d6',
     published_on: '2026-12-18',
   },
@@ -731,7 +743,17 @@ export const articles: Article[] = [
     type: 'Nouveaux produits',
     title: 'Les barquettes compostables gagnent les rayons de fruits rouges',
     summary: 'Plusieurs enseignes européennes demandent des emballages sans plastique pour la saison prochaine. Les fournisseurs adaptent leurs gammes.',
-    body: 'Après les essais de la saison passée, plusieurs distributeurs exigent des barquettes en fibre moulée pour les myrtilles et les framboises. Les surcoûts d’emballage restent significatifs, mais la demande est ferme pour la saison 2027. Les cartonneries locales commencent à proposer des formats compatibles avec les lignes de conditionnement existantes.',
+    body: `Après les essais de la saison passée, plusieurs distributeurs exigent des barquettes en fibre moulée pour les myrtilles et les framboises. Les surcoûts d’emballage restent significatifs, mais la demande est ferme pour la saison 2027.
+
+## Un format à tester avant la campagne
+
+La fibre moulée absorbe davantage l’humidité que le plastique. Il faut donc valider la tenue de la barquette sur toute la durée du trajet, en conditions réelles de température.
+
+![Les formats en carton s’adaptent aux lignes de conditionnement existantes.](1769355104335-acef3aa4c9b6)
+
+## Une offre locale qui se met en place
+
+Les cartonneries locales commencent à proposer des formats compatibles avec les lignes de conditionnement existantes. Demandez des échantillons, puis faites-les valider par votre acheteur avant de commander un volume.`,
     image: '1594002348772-bc0cb57ade8b',
     published_on: '2026-12-15',
   },
@@ -740,16 +762,53 @@ export const articles: Article[] = [
     type: 'Prix et cours',
     title: 'Tomate : les prix remontent sur les marchés du sud de l’Europe',
     summary: 'Hausse de 4 % sur la semaine, portée par une offre européenne plus faible en raison du froid.',
-    body: 'La vague de froid en Europe du Sud réduit l’offre locale de tomates. Les cours de la tomate ronde progressent de 4 % sur une semaine sur les marchés de gros. Les opérateurs anticipent une stabilisation à la mi-janvier avec la montée en charge des serres.',
+    body: `La vague de froid en Europe du Sud réduit l’offre locale de tomates. Les cours de la tomate ronde progressent de 4 % sur une semaine sur les marchés de gros.
+
+## Une fenêtre courte
+
+Les opérateurs anticipent une stabilisation à la mi-janvier, avec la montée en charge des serres. Les lots disponibles tout de suite sont donc les mieux placés pour profiter de la hausse.
+
+![La production sous serre doit monter en charge à la mi-janvier.](1524486361537-8ad15938e1a3)
+
+## Ce que regardent les acheteurs
+
+Le calibre et la fermeté à l’arrivée font la différence sur ces marchés. Une rupture de froid pendant le transport suffit à faire perdre l’avantage du prix.`,
     image: '1524593166156-312f362cada0',
     published_on: '2026-12-14',
+  },
+  {
+    id: 'a7',
+    type: 'Prix et cours',
+    title: 'Dattes Deglet Nour : la demande se maintient après les fêtes',
+    summary: 'Les cours gagnent 0,6 % à Marseille. Les acheteurs recherchent surtout des lots triés et conditionnés en petits formats.',
+    body: `À Marseille, la Deglet Nour s’échange autour de 4,90 €/kg, en hausse de 0,6 % sur la semaine. Le marché reste calme mais régulier, sans le recul habituel de fin de saison.
+
+## Le conditionnement fait le prix
+
+Les petits formats prêts à vendre se négocient mieux que le vrac. Les acheteurs demandent un tri homogène et une humidité maîtrisée, avec une fiche technique par lot.
+
+![Régime de dattes avant la récolte.](1642073537056-20608544f111)
+
+> Pour un stockage long, séparez les variétés molles des variétés sèches.`,
+    image: '1648288725055-5ba4063355b9',
+    published_on: '2026-12-12',
   },
   {
     id: 'a4',
     type: 'Lois et réglementation',
     title: 'Certificat phytosanitaire électronique : généralisation prévue au premier semestre',
     summary: 'La version papier sera progressivement remplacée. Les exportateurs devront disposer d’un compte sur la plateforme officielle.',
-    body: 'La dématérialisation du certificat phytosanitaire sera étendue à tous les postes frontières au premier semestre 2027. Les exportateurs et leurs transitaires doivent créer un compte sur la plateforme officielle et former leurs équipes. Une phase de double circuit papier/électronique est prévue pendant trois mois.',
+    body: `La dématérialisation du certificat phytosanitaire sera étendue à tous les postes frontières au premier semestre 2027. Une phase de double circuit papier et électronique est prévue pendant trois mois.
+
+## Ce qu’il faut faire maintenant
+
+Les exportateurs et leurs transitaires doivent créer un compte sur la plateforme officielle et former leurs équipes. Désignez une personne responsable des dossiers pour éviter les doublons pendant la phase de transition.
+
+![Un dossier incomplet peut immobiliser un conteneur au port.](1578575437130-527eed3abbec)
+
+## Moins d’attente au port
+
+À terme, le certificat circulera entre les services sans passer par un original papier. Les erreurs de saisie pourront être corrigées avant l’arrivée du lot, et non plus à quai.`,
     image: '1562892302-97faedd66f1c',
     published_on: '2026-12-10',
   },
@@ -758,18 +817,66 @@ export const articles: Article[] = [
     type: 'Bourse de marchandises',
     title: 'Huile d’olive : les cours se raffermissent avant la fin de récolte',
     summary: 'Les prix de l’huile vierge extra gagnent 2,4 % en une semaine, sur fond de récolte espagnole inférieure aux prévisions.',
-    body: 'Les cotations de l’huile d’olive vierge extra progressent pour la deuxième semaine consécutive. La récolte espagnole s’annonce inférieure aux premières estimations, ce qui soutient les prix des origines méditerranéennes. Les acheteurs sécurisent des volumes pour le premier trimestre.',
+    body: `Les cotations de l’huile d’olive vierge extra progressent pour la deuxième semaine consécutive. La récolte espagnole s’annonce inférieure aux premières estimations, ce qui soutient les prix des origines méditerranéennes.
+
+![Les volumes de fin de récolte sont attendus par les acheteurs.](1698775942613-3e9fc114b2a1)
+
+## Les acheteurs sécurisent leurs volumes
+
+Les contrats se concluent plus tôt que d’habitude pour le premier trimestre. Un producteur qui dispose déjà de ses analyses et d’un prix ferme est en bonne position pour négocier.`,
     image: '1474979266404-7eaacbcd87c5',
     published_on: '2026-12-09',
+  },
+  {
+    id: 'a8',
+    type: 'Nouveaux produits',
+    title: 'Avocat Hass : les acheteurs demandent des fruits prêts à consommer',
+    summary: 'Le fruit affiné prend de la place en rayon. Pour les exportateurs, tout se joue sur la régularité de la matière sèche et du froid.',
+    body: `Les distributeurs élargissent leur offre d’avocats affinés, vendus prêts à consommer. À Rotterdam, le Hass se négocie autour de 2,90 €/kg, en légère hausse sur la semaine.
+
+## Des lots plus homogènes
+
+L’affinage ne pardonne pas les lots mélangés : des fruits récoltés à des stades différents ne mûrissent pas ensemble. Les importateurs demandent donc un taux de matière sèche mesuré avant l’expédition.
+
+![Le transport à température dirigée protège l’homogénéité du lot.](1711236441158-78a3479678cf)
+
+Gardez les relevés de température du trajet : ils servent de preuve en cas de litige à l’arrivée.`,
+    image: '1671624749229-7d37826013b5',
+    published_on: '2026-12-07',
   },
   {
     id: 'a6',
     type: 'Salons et foires',
     title: 'Rencontres européennes du fruit et légume frais : inscriptions ouvertes pour le pavillon export',
     summary: 'Les stands partagés du pavillon export sont ouverts aux producteurs et exportateurs jusqu’au 10 janvier.',
-    body: 'Les candidatures pour exposer sur le pavillon export sont ouvertes. Les stands partagés permettent aux petites structures d’être présentes à moindre coût. Un programme de rendez-vous acheteurs est organisé en amont du salon.',
+    body: `Les candidatures pour exposer sur le pavillon export sont ouvertes jusqu’au 10 janvier. Le salon se tient à Berlin à partir du 3 février 2027.
+
+## Un stand partagé pour les petites structures
+
+Les stands partagés permettent aux petites structures d’être présentes à moindre coût. Un programme de rendez-vous acheteurs est organisé en amont du salon.
+
+![Préparez des échantillons représentatifs du lot que vous vendez vraiment.](1724908097678-1cb50ee5e352)
+
+## À prévoir avant le départ
+
+Préparez une fiche par produit avec calibre, volumes, période et certifications. C’est ce que les acheteurs emportent, et ce qu’ils comparent une fois rentrés.`,
     image: '1775314054195-85f31de0c944',
     published_on: '2026-12-05',
+  },
+  {
+    id: 'a9',
+    type: 'Salons et foires',
+    title: 'Biskra accueille le Salon de l’agriculture saharienne le 20 janvier',
+    summary: 'Producteurs des Ziban et du Souf, stations de conditionnement et prestataires du froid se retrouvent à Biskra.',
+    body: `Le Salon de l’agriculture saharienne ouvre ses portes à Biskra le 20 janvier 2027. Il réunit les producteurs des Ziban et du Souf ainsi que les stations de conditionnement de la région.
+
+## Pourquoi y aller
+
+C’est l’occasion de voir les lots avant la pleine campagne et de rencontrer directement les producteurs. Pour un exportateur, une journée sur place peut remplacer plusieurs semaines d’appels.
+
+![Le froid et le stockage seront bien représentés parmi les exposants.](1741655262435-4890ab9918fa)`,
+    image: '1524486361537-8ad15938e1a3',
+    published_on: '2026-12-02',
   },
 ]
 

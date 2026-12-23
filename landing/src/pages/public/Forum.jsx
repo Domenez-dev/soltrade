@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FORUM_CATEGORIES } from '../../data/types.ts'
 import { matches, timeAgo } from '../../lib/catalog.js'
 import { Avatar } from '../../components/market/Cards.jsx'
 import { AiTag } from '../../ai/Assistant.jsx'
-import { useMarket } from './context.js'
+import { useThreads } from '../../lib/useThreads.js'
 
 const lastActivity = (thread) => timeAgo(thread.posts.at(-1).created_at)
 
@@ -48,10 +48,13 @@ function NewThread({ onCreate, onCancel }) {
 }
 
 export function ForumList() {
-  const { threads, addThread } = useMarket()
+  const { threads, addThread } = useThreads()
   const [cat, setCat] = useState('Toutes')
   const [q, setQ] = useState('')
   const [composing, setComposing] = useState(false)
+  useEffect(() => {
+    document.title = 'Forum · SolTrade'
+  }, [])
 
   const list = threads.filter(
     (t) => (cat === 'Toutes' || t.category === cat) && matches([t.title, t.category, ...t.posts.map((p) => p.text)].join(' '), q),
@@ -59,7 +62,7 @@ export function ForumList() {
   const count = (c) => threads.filter((t) => t.category === c).length
 
   return (
-    <main className="page">
+    <main id="main" className="page">
       <div className="app-wide">
         <header className="page-head">
           <div>
@@ -119,7 +122,7 @@ export function ForumList() {
                       {t.group_members && <span className="type-tag t-green">Groupe · {t.group_members} membres</span>}
                     </p>
                     <h2 className="thread-title">
-                      <Link to={`/marche/forum/${t.id}`}>{t.title}</Link>
+                      <Link to={`/forum/${t.id}`}>{t.title}</Link>
                     </h2>
                     <p className="thread-ai">
                       <AiTag>Résumé IA</AiTag> {t.summary[0]}
@@ -145,16 +148,19 @@ export function ForumList() {
 
 export function ForumThread() {
   const { id } = useParams()
-  const { threads, addReply } = useMarket()
+  const { threads, addReply } = useThreads()
   const t = threads.find((x) => x.id === id)
   const [draft, setDraft] = useState('')
+  useEffect(() => {
+    document.title = `${t ? t.title : 'Discussion introuvable'} · SolTrade`
+  }, [t])
 
   if (!t) {
     return (
-      <main className="page">
+      <main id="main" className="page">
         <div className="app-wide">
           <p className="page-lead">Cette discussion n’existe pas.</p>
-          <Link to="/marche/forum">← Retour au forum</Link>
+          <Link to="/forum">← Retour au forum</Link>
         </div>
       </main>
     )
@@ -163,10 +169,10 @@ export function ForumThread() {
   const related = threads.filter((x) => x.id !== t.id && x.category === t.category).slice(0, 3)
 
   return (
-    <main className="page">
+    <main id="main" className="page">
       <div className="app-wide thread-page">
         <div className="thread-content">
-          <Link className="back" to="/marche/forum">
+          <Link className="back" to="/forum">
             ← Forum
           </Link>
           <p className="thread-meta">
@@ -230,7 +236,7 @@ export function ForumThread() {
               <ul className="related">
                 {related.map((r) => (
                   <li key={r.id}>
-                    <Link to={`/marche/forum/${r.id}`}>{r.title}</Link>
+                    <Link to={`/forum/${r.id}`}>{r.title}</Link>
                     <span>
                       {r.posts.length - 1} réponses · {lastActivity(r)}
                     </span>

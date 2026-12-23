@@ -1,6 +1,6 @@
 // Every AI feature goes through this file. Demo: no model is called, answers come
 // from the rules in src/ai/. See BACKEND.md for the real version.
-import { reply } from '../ai/engine.js'
+import { interpret, reply } from '../ai/engine.js'
 import { vendorAutoReply } from '../ai/smart.js'
 import type { AssistantReply, QuoteRequest, SearchIntent } from '../data/types.ts'
 
@@ -17,9 +17,9 @@ export {
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /** Landing search bar: plain words → marketplace search. */
-// TODO: placeholder, every request is read as a search for tomatoes.
-export async function interpretRequest(_text: string): Promise<SearchIntent> {
-  return { type: 'produit', query: 'tomate' }
+export async function interpretRequest(text: string): Promise<SearchIntent> {
+  await wait(700)
+  return interpret(text) as SearchIntent
 }
 
 /** Floating assistant. */

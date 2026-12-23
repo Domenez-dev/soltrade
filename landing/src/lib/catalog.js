@@ -92,3 +92,6 @@ export function countBy(items, key) {
   }
   return out
 }
+
+/** Minutes, at 200 words a minute. */
+export const readingTime = (text) => Math.max(1, Math.round(text.split(/\s+/).length / 200))

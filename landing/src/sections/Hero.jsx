@@ -1,32 +1,11 @@
-import { Logo, Postmark } from '../components/Brand.jsx'
-import { LangNav } from '../components/LangNav.jsx'
+import { Postmark } from '../components/Brand.jsx'
+import { Photo } from '../components/Photo.jsx'
 import { images, src } from '../content/images.js'
-import { Link } from 'react-router-dom'
-import { SIGNUP_URL, LOGIN_URL } from '../content/links.js'
-
-export function Header() {
-  return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <Logo />
-        <div className="header-actions">
-          <Link className="link-quiet" to={LOGIN_URL}>
-            Se connecter
-          </Link>
-          <a className="btn btn-primary btn-small" href={SIGNUP_URL}>
-            <span className="cta-long">Créer mon profil</span>
-            <span className="cta-short">S’inscrire</span>
-          </a>
-          <LangNav />
-        </div>
-      </div>
-    </header>
-  )
-}
+import { SIGNUP_URL } from '../content/links.js'
 
 export function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section id="accueil" className="hero" aria-labelledby="hero-title">
       <img
         className="hero-bg"
         src={src(images.hero.id, 1920)}
@@ -62,7 +41,7 @@ export function Hero() {
           <div className="stamp-tilt">
             <div className="stamp">
               <div className="stamp-inner">
-              <img
+              <Photo
                 src={src(images.stamp.id, 520, 600)}
                 width="260"
                 height="300"

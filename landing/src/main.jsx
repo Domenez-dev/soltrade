@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import './app.css'
 import './theme.css'
+import './site.css'
 import App from './App.jsx'
 
 // Lets the CSS hide data-reveal elements only when JS runs.

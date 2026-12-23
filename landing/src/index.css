@@ -53,7 +53,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 76px; /* sticky header */
+  scroll-padding-top: 68px; /* sticky header */
 }
 
 body {
@@ -190,18 +190,6 @@ a {
 .btn:hover .btn-arrow,
 .link-arrow:hover span {
   transform: translateX(4px);
-}
-
-.link-quiet {
-  color: var(--on-dark-soft);
-  text-decoration: none;
-  font-weight: 550;
-  font-size: 0.95rem;
-}
-.link-quiet:hover {
-  color: var(--on-dark);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .link-cue {
@@ -1291,9 +1279,6 @@ a {
 }
 
 @media (max-width: 520px) {
-  .link-quiet {
-    display: none;
-  }
   .logo-img {
     width: 159px;
     height: 32px;

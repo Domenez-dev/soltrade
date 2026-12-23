@@ -12,11 +12,6 @@
   border: 0;
 }
 
-.page-loading {
-  min-height: 100vh;
-  background: var(--paper);
-}
-
 /* ---------- Form fields ---------- */
 
 .field {
@@ -317,9 +312,9 @@ select:focus {
 
 .app-bar {
   position: sticky;
-  top: 0;
+  top: 69px; /* under the main nav */
   z-index: 20;
-  background: var(--navy-900);
+  background: var(--navy-800);
   color: var(--on-dark);
 }
 .app-bar-inner {
@@ -327,9 +322,6 @@ select:focus {
   align-items: center;
   gap: clamp(12px, 2.5vw, 32px);
   min-height: 68px;
-}
-.app-bar .wordmark {
-  font-size: 1.15rem;
 }
 .app-search {
   flex: 1;
@@ -394,31 +386,6 @@ select:focus {
   background: var(--red);
   color: #fff8ec;
 }
-.app-user {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: 0.5rem;
-  font-size: 0.92rem;
-}
-.app-avatar {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--kraft);
-  color: var(--navy-900);
-  font-weight: 800;
-  font-size: 0.8rem;
-}
-.app-exit {
-  margin-left: 0.5rem;
-  font-size: 0.88rem;
-  color: var(--on-dark-soft);
-  text-underline-offset: 3px;
-}
-
 .app-head {
   display: flex !important;
   flex-wrap: wrap;
@@ -1067,12 +1034,6 @@ select:focus {
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 1100px) {
-  .app-user-name {
-    display: none;
-  }
-}
-
 @media (max-width: 900px) {
   .auth {
     grid-template-columns: minmax(0, 1fr);
@@ -1090,16 +1051,6 @@ select:focus {
     place-items: start center;
   }
 
-  .app-bar-inner {
-    flex-wrap: wrap;
-    padding-block: 0.6rem;
-    row-gap: 0.6rem;
-  }
-  .app-search {
-    order: 3;
-    flex-basis: 100%;
-    max-width: none;
-  }
   .app-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1151,10 +1102,6 @@ select:focus {
   .app-action {
     padding: 0.45rem 0.5rem;
     font-size: 0.85rem;
-  }
-  .app-user,
-  .app-bar .wordmark {
-    display: none;
   }
   .results-sort span {
     display: none;

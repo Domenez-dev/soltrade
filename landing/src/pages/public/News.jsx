@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { NEWS_TYPES } from '../../data/types.ts'
-import { TYPE_CLASS, fmt, fmtDate, fmtDay, fmtMonth } from '../../lib/catalog.js'
+import { fmt, fmtDay, fmtMonth, matches } from '../../lib/catalog.js'
+import { StoryCard } from '../../components/news/StoryCard.jsx'
 import { summarizeNews } from '../../services/ai.ts'
 import { getArticles, getCommodities, getFairs, getMarketPrices } from '../../services/db.ts'
 import { AiTag } from '../../ai/Assistant.jsx'
@@ -38,9 +40,22 @@ export default function News() {
   const prices = getMarketPrices()
   const commodities = getCommodities()
   const fairs = getFairs()
-  const [type, setType] = useState('Tout')
+  const [params, setParams] = useSearchParams()
+  const type = NEWS_TYPES.includes(params.get('type')) ? params.get('type') : 'Tout'
+  const q = params.get('q') || ''
   const [alerts, setAlerts] = useState(() => new Set())
   const [fairAlerts, setFairAlerts] = useState(() => new Set())
+
+  useEffect(() => {
+    document.title = 'Actualité agricole · SolTrade'
+  }, [])
+
+  function setParam(key, value) {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setParams(next, { replace: true })
+  }
 
   const toggleIn = (setter) => (v) =>
     setter((prev) => {
@@ -50,13 +65,15 @@ export default function News() {
       return next
     })
 
-  const list = type === 'Tout' ? articles : articles.filter((a) => a.type === type)
+  const found = articles.filter((a) => matches([a.title, a.summary, a.type, a.body].join(' '), q))
+  const list = type === 'Tout' ? found : found.filter((a) => a.type === type)
+  const [lead, ...rest] = list
   const showPrices = type === 'Tout' || type === 'Prix et cours'
   const showBourse = type === 'Tout' || type === 'Bourse de marchandises'
   const showFairs = type === 'Tout' || type === 'Salons et foires'
 
   return (
-    <main className="page">
+    <main id="main" className="page news-page">
       <div className="app-wide">
         <header className="page-head">
           <div>
@@ -64,6 +81,20 @@ export default function News() {
             <p className="page-lead">
               Prix et cours, bourse de marchandises, salons et foires, lois et réglementation, nouveaux produits.
             </p>
+          </div>
+          <label className="forum-search news-search">
+            <span className="sr-only">Rechercher un article</span>
+            <input type="search" value={q} onChange={(e) => setParam('q', e.target.value)} placeholder="Rechercher un article…" />
+          </label>
+        </header>
+
+        <div className="news-tools">
+          <div className="pills" role="group" aria-label="Type d’actualité">
+            {['Tout', ...NEWS_TYPES].map((t) => (
+              <button key={t} type="button" aria-pressed={type === t} className="pill" onClick={() => setParam('type', t === 'Tout' ? '' : t)}>
+                {t} <span className="pill-count">{t === 'Tout' ? found.length : found.filter((a) => a.type === t).length}</span>
+              </button>
+            ))}
           </div>
           <button
             type="button"
@@ -73,18 +104,33 @@ export default function News() {
           >
             {alerts.has(type) ? 'Alerte activée' : `Activer une alerte${type === 'Tout' ? '' : ` « ${type} »`}`}
           </button>
-        </header>
-
-        <div className="pills" role="tablist" aria-label="Type d’actualité">
-          {['Tout', ...NEWS_TYPES].map((t) => (
-            <button key={t} type="button" role="tab" aria-selected={type === t} className="pill" onClick={() => setType(t)}>
-              {t}
-            </button>
-          ))}
         </div>
 
         <div className="news-layout">
           <div className="news-main">
+            {lead ? (
+              <>
+                <StoryCard key={lead.id} article={lead} lead />
+                <ul className="stories">
+                  {rest.map((a) => (
+                    <li key={a.id}>
+                      <StoryCard article={a} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <div className="empty">
+                <p className="empty-title">Aucun article trouvé.</p>
+                <p>Essayez un autre mot, ou revenez à toutes les actualités.</p>
+                <Link className="link-arrow" to="/actualites">
+                  Voir toutes les actualités
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <aside className="news-side">
             <section className="brief" aria-labelledby="brief-title">
               <h2 id="brief-title" className="brief-title">
                 Cette semaine, en bref <AiTag>Résumé IA</AiTag>
@@ -95,30 +141,6 @@ export default function News() {
                 ))}
               </ul>
             </section>
-
-            {list.length === 0 && <p className="page-lead">Pas d’article de ce type cette semaine. Consultez les tableaux ci-contre.</p>}
-
-            <ol className="articles">
-              {list.map((a) => (
-                <li key={a.id} className="article">
-                  <p className="article-meta">
-                    <span className={`type-tag ${TYPE_CLASS[a.type]}`}>{a.type}</span>
-                    <time>{fmtDate(a.published_on)}</time>
-                  </p>
-                  <h3 className="article-title">{a.title}</h3>
-                  <p className="article-summary">
-                    <AiTag>En bref</AiTag> {a.summary}
-                  </p>
-                  <details>
-                    <summary>Lire l’article</summary>
-                    <p>{a.body}</p>
-                  </details>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <aside className="news-side">
             {showPrices && (
               <section className="side-card">
                 <QuoteTable

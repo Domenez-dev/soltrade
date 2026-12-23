@@ -1,3 +1,4 @@
+import { Photo } from '../Photo.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SIGNUP_URL } from '../../content/links.js'
@@ -154,7 +155,7 @@ export function MiniList({ title, items, onOpenItem, tag = 'Recommandé' }) {
         {items.map(({ item, reason, kind }) => (
           <li key={item.id}>
             <button type="button" onClick={() => onOpenItem(kind, item.id)}>
-              <img src={src(item.image, 160, 160)} width="80" height="80" alt="" loading="lazy" />
+              <Photo src={src(item.image, 160, 160)} width="80" height="80" alt="" loading="lazy" />
               <span>
                 <strong>{item.name}</strong>
                 <span>{reason}</span>
@@ -198,7 +199,7 @@ export function ProductDetail({ product: p, fav, onFav, onSend, onOpenItem }) {
   return (
     <article className="detail">
       <div className="detail-media">
-        <img src={src(p.image, 960, 540)} width="960" height="540" alt={p.name} />
+        <Photo src={src(p.image, 960, 540)} width="960" height="540" alt={p.name} />
         <Availability product={p} />
       </div>
       <header className="detail-head">
@@ -308,7 +309,7 @@ export function ProviderDetail({ provider: s, fav, onFav, onSend }) {
   return (
     <article className="detail">
       <div className="detail-media">
-        <img src={src(s.image, 960, 540)} width="960" height="540" alt={s.name} />
+        <Photo src={src(s.image, 960, 540)} width="960" height="540" alt={s.name} />
       </div>
       <header className="detail-head">
         <p className="card-kicker">

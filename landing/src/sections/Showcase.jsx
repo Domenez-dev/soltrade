@@ -1,21 +1,26 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Carousel } from '../components/Carousel.jsx'
+import { Photo } from '../components/Photo.jsx'
 import { Picture } from '../components/Picture.jsx'
-import { SmartSearch } from '../components/SmartSearch.jsx'
 import { services } from '../content/services.js'
 import { src } from '../content/images.js'
 import { fmt } from '../lib/catalog.js'
 import { getProducts, getProviders } from '../services/db.ts'
 import { Drawer, MiniList, ProviderDetail } from '../components/market/Detail.jsx'
 
+// Shown first in the products carousel, which holds SHOWN lots in all.
+const SHOWN = 8
 const FEATURED = ['p-deglet-nour', 'p-tomate-ronde', 'p-orange-thomson', 'p-huile-olive']
 
+const membersOf = (service) => getProviders().filter((p) => p.category === service.name)
+
 function ServiceDetail({ service, onOpenItem }) {
-  const members = getProviders().filter((p) => p.category === service.name)
+  const members = membersOf(service)
   return (
     <article className="detail">
       <div className="detail-media">
-        <img src={src(members[0].image, 960, 480)} width="960" height="480" alt="" />
+        <Photo src={src(members[0].image, 960, 480)} width="960" height="480" alt="" />
       </div>
       <header className="detail-head">
         <p className="card-kicker">Prestataires de services</p>
@@ -42,7 +47,10 @@ function ServiceDetail({ service, onOpenItem }) {
 
 export function Showcase() {
   const products = getProducts()
-  const featured = FEATURED.map((id) => products.find((p) => p.id === id))
+  const featured = [
+    ...FEATURED.map((id) => products.find((p) => p.id === id)),
+    ...products.filter((p) => !FEATURED.includes(p.id)),
+  ].slice(0, SHOWN)
   const [selected, setSelected] = useState(null)
   const openItem = (kind, id) => setSelected({ kind, id })
 
@@ -62,11 +70,11 @@ export function Showcase() {
               Voir tous les produits <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ul className="showcase-row">
+          <Carousel className="showcase-carousel" trackClass="showcase-row showcase-track" previous="Produits précédents" next="Produits suivants">
             {featured.map((p) => (
               <li key={p.id}>
                 <Link className="showcase-item" to={`/marche?q=${encodeURIComponent(p.name)}`}>
-                  <Picture image={{ id: p.image, alt: '' }} ratio={1} widths={[240, 360, 480]} sizes="(min-width: 1100px) 190px, 44vw" />
+                  <Picture eager image={{ id: p.image, alt: '' }} ratio={1} widths={[240, 360, 480]} sizes="(min-width: 1100px) 190px, 44vw" />
                   <strong>{p.name}</strong>
                   <span>
                     {p.region} · {fmt(p.quantity)} t
@@ -74,7 +82,7 @@ export function Showcase() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </Carousel>
         </div>
 
         <div className="showcase-panel showcase-services" data-reveal>
@@ -85,21 +93,23 @@ export function Showcase() {
               Voir l’annuaire <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ul className="service-list">
-            {services.map((s) => (
-              <li key={s.name}>
-                <button type="button" onClick={() => openItem('service', s.name)}>
-                  <strong>{s.name}</strong>
-                  <span>{s.short}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <Carousel className="showcase-carousel" trackClass="showcase-row showcase-track" previous="Services précédents" next="Services suivants">
+            {services.map((s) => {
+              const members = membersOf(s)
+              return (
+                <li key={s.name}>
+                  <button type="button" className="showcase-item" onClick={() => openItem('service', s.name)}>
+                    <Picture eager image={{ id: members[0].image, alt: '' }} ratio={1} widths={[240, 360, 480]} sizes="(min-width: 1100px) 190px, 44vw" />
+                    <strong>{s.name}</strong>
+                    <span>
+                      {members.length} prestataire{members.length > 1 ? 's' : ''}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </Carousel>
         </div>
-      </div>
-
-      <div className="container">
-        <SmartSearch />
       </div>
 
       <Drawer open={!!item} onClose={() => setSelected(null)} label={item?.name || 'Détail'}>

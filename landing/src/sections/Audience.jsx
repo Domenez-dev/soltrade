@@ -132,7 +132,7 @@ export function Audience() {
   }
 
   return (
-    <section className="section audience" aria-labelledby="audience-title">
+    <section id="metiers" className="section audience" aria-labelledby="audience-title">
       <div className="container">
         <h2 id="audience-title" className="section-title" data-reveal>
           Trois métiers, une même récolte à faire voyager.

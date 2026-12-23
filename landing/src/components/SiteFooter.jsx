@@ -9,8 +9,8 @@ const columns = [
     links: [
       ['Marché des produits', '/marche'],
       ['Annuaire des prestataires', '/marche?onglet=prestataires'],
-      ['Actualité agricole', '/marche/actualites'],
-      ['Forum', '/marche/forum'],
+      ['Actualité agricole', '/actualites'],
+      ['Forum', '/forum'],
       ['Espace ressources', '/ressources'],
     ],
   },
@@ -27,7 +27,7 @@ const columns = [
     title: 'SolTrade',
     links: [
       ['À propos', '/a-propos'],
-      ['Questions fréquentes', '/#faq'],
+      ['Questions fréquentes', '/a-propos#faq'],
       ['Contact', CONTACT_URL],
       ['Se connecter', '/connexion'],
     ],

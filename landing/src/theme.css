@@ -360,21 +360,7 @@
 .nowrap {
   white-space: nowrap;
 }
-.cta-short {
-  display: none;
-}
-@media (max-width: 640px) {
-  .site-header .link-quiet {
-    display: none;
-  }
-}
 @media (max-width: 520px) {
-  .cta-long {
-    display: none;
-  }
-  .cta-short {
-    display: inline;
-  }
   .header-actions {
     gap: 0.35rem;
   }
@@ -408,9 +394,32 @@
 .news-strip-head .section-title {
   margin: 0 auto 0 0;
 }
-.news-strip-nav {
-  display: flex;
-  gap: 0.5rem;
+/* Arrows sit on the left and right edges of the list. */
+.carousel {
+  --arrow-out: -26px;
+  position: relative;
+  min-width: 0;
+}
+.carousel-arrow {
+  position: absolute;
+  top: calc(40% - 26px); /* above the card titles */
+  z-index: 2;
+  box-shadow: 0 6px 18px -6px rgba(15, 27, 46, 0.45);
+}
+.carousel-arrow.is-prev {
+  left: var(--arrow-out);
+}
+.carousel-arrow.is-next {
+  right: var(--arrow-out);
+}
+@media (max-width: 640px) {
+  .carousel {
+    --arrow-out: -12px;
+  }
+  .carousel-arrow {
+    width: 44px;
+    height: 44px;
+  }
 }
 .news-track {
   position: relative;
@@ -441,7 +450,7 @@
   background: var(--navy-900);
 }
 /* The lead story takes two columns, like a news front page. */
-.news-card:first-child {
+.news-card.is-lead {
   grid-column: span 2;
 }
 .news-card .picture {
@@ -475,35 +484,30 @@
   line-height: 1.28;
   text-wrap: pretty;
 }
-.news-card:first-child h3 {
+.news-card.is-lead h3 {
   max-width: 26ch;
   font-size: clamp(1.35rem, 2.4vw, 1.95rem);
   line-height: 1.15;
 }
-.news-card h3 button {
-  padding: 0;
-  border: 0;
-  background: none;
+.news-card h3 a {
   color: #fff8ec;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+  text-decoration: none;
 }
 /* The whole card is the click target. */
-.news-card h3 button::after {
+.news-card h3 a::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: var(--r-lg);
 }
-.news-card h3 button:focus-visible {
+.news-card h3 a:focus-visible {
   outline: none;
 }
-.news-card:has(button:focus-visible) {
+.news-card:has(a:focus-visible) {
   outline: 3px solid var(--kraft);
   outline-offset: 2px;
 }
-.news-card:hover h3 button {
+.news-card:hover h3 a {
   text-decoration: underline;
   text-decoration-color: var(--red);
   text-underline-offset: 4px;
@@ -526,86 +530,15 @@
     gap: 14px;
   }
   .news-card,
-  .news-card:first-child {
+  .news-card.is-lead {
     grid-column: auto;
     min-height: 420px;
   }
-  .news-card:first-child .news-card-summary {
+  .news-card.is-lead .news-card-summary {
     display: none;
   }
   .news-strip-head .section-title {
     flex-basis: 100%;
-  }
-  .news-strip-nav {
-    margin-left: auto;
-  }
-}
-
-/* Plain-words search below the showcase */
-.smart-search {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.9rem;
-  width: min(100%, 820px);
-  margin: clamp(40px, 5vw, 64px) auto 0;
-  text-align: center;
-}
-.smart-search label {
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
-  font-weight: 680;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--navy-900);
-}
-.smart-search-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.45rem 0.45rem 0.45rem 1.25rem;
-  border: 2px solid var(--navy);
-  border-radius: var(--r-pill);
-  background: var(--paper);
-}
-.smart-search-bar:focus-within {
-  outline: 3px solid var(--kraft);
-  outline-offset: 2px;
-}
-.smart-search-bar .ai-mark {
-  color: var(--green-dark);
-}
-.smart-search input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.6rem 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  text-overflow: ellipsis;
-}
-.smart-search input::placeholder {
-  color: var(--ink-soft);
-  opacity: 1;
-}
-.smart-search .btn:disabled {
-  opacity: 0.7;
-  cursor: progress;
-}
-.smart-search-hint {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  text-wrap: balance;
-}
-@media (max-width: 520px) {
-  .smart-search-bar {
-    gap: 0.5rem;
-    padding-left: 0.9rem;
-  }
-  .smart-search .btn {
-    padding: 1em 1.1em;
-    font-size: 0.95rem;
   }
 }
 
@@ -684,38 +617,41 @@
   color: var(--on-dark-soft);
   font-size: 0.9rem;
 }
-.service-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+/* Four cards in view, the rest reached by scrolling. */
+.showcase-track {
+  position: relative;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * 16px) / 4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Room for the hover lift and the focus ring, which the track would clip. */
+  padding: 6px;
+  margin: -6px;
+  scroll-padding-inline: 6px;
 }
-.service-list button {
-  display: grid;
-  align-content: start;
-  gap: 0.1rem;
-  width: 100%;
-  height: 100%;
-  padding: 0.5rem 1rem;
-  border: 1px solid transparent;
-  border-radius: var(--r);
-  background: var(--paper);
+.showcase-track::-webkit-scrollbar {
+  display: none;
+}
+.showcase-track li {
+  scroll-snap-align: start;
+}
+.showcase-services .showcase-item {
   color: var(--navy-900);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 180ms var(--ease);
 }
-.service-list button:hover {
-  border-color: var(--red);
-}
-.service-list strong {
-  font-weight: 680;
-  line-height: 1.3;
-}
-.service-list span {
+.showcase-services .showcase-item span {
   color: var(--ink-soft);
-  font-size: 0.92rem;
-  line-height: 1.45;
+}
+/* Level with the middle of the square photos, not of the whole card. */
+.showcase-carousel {
+  --per-view: 4;
+  container-type: inline-size;
+}
+.showcase-carousel .carousel-arrow {
+  width: 44px;
+  height: 44px;
+  top: calc((100cqw - (var(--per-view) - 1) * 16px) / var(--per-view) / 2 - 22px);
 }
 .service-includes {
   margin-top: 1.75rem;
@@ -753,8 +689,12 @@
   .showcase-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .service-list {
-    grid-template-columns: minmax(0, 1fr);
+  .showcase-carousel {
+    --per-view: 2;
+  }
+  .showcase-track {
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 16px) / 2);
   }
 }
 
@@ -1167,34 +1107,6 @@ body:has(.filters.is-open) .ai-launcher {
 }
 .app-action svg {
   flex: none;
-}
-.app-nav {
-  border-top: 1px solid rgba(247, 233, 207, 0.08);
-}
-.app-nav-inner {
-  display: flex !important;
-  align-items: center;
-  gap: 0.25rem;
-  min-height: 52px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.app-nav-link {
-  flex: none;
-  padding: 0.5rem 0.95rem;
-  border-radius: var(--r-pill);
-  color: var(--on-dark-soft);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-.app-nav-link:hover {
-  color: var(--on-dark);
-  background: rgba(247, 233, 207, 0.06);
-}
-.app-nav-link.is-active {
-  color: var(--navy-900);
-  background: var(--cream);
 }
 .app-nav-ai {
   flex: none;
@@ -1619,7 +1531,7 @@ body:has(.filters.is-open) .ai-launcher {
   color: var(--navy-900);
   cursor: pointer;
 }
-.pill[aria-selected='true'] {
+.pill[aria-pressed='true'] {
   background: var(--navy-900);
   border-color: var(--navy-900);
   color: var(--cream);
@@ -2175,8 +2087,9 @@ body:has(.filters.is-open) .ai-launcher {
 }
 
 @media (max-width: 700px) {
-  .app-action-label {
-    display: none;
+  .app-action-label,
+  .app-nav-ai {
+    display: none; /* the floating assistant button is still there */
   }
   .recs-row {
     grid-auto-flow: column;
@@ -2232,9 +2145,6 @@ body:has(.filters.is-open) .ai-launcher {
     bottom: 12px;
     height: calc(100dvh - 24px);
   }
-  .app-nav-ai {
-    padding: 0.5rem 0.8rem;
-  }
   .drawer {
     border-radius: 0;
   }
@@ -2269,30 +2179,12 @@ html.is-app {
   min-height: 58px;
   gap: 20px;
 }
-.app-bar .brand-mark {
-  width: 32px;
-  height: 32px;
-}
-.app-bar .wordmark {
-  font-size: 1.05rem;
-}
 .app-search {
   max-width: 520px;
 }
 .app-search input {
   padding-block: 0.55rem;
   font-size: 0.95rem;
-}
-.app-avatar {
-  width: 30px;
-  height: 30px;
-}
-.app-nav-inner {
-  min-height: 44px;
-}
-.app-nav-link {
-  padding: 0.38rem 0.85rem;
-  font-size: 0.9rem;
 }
 .app-nav-ai {
   padding: 0.38rem 0.9rem;

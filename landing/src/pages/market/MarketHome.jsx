@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ProductCard, ProviderCard } from '../../components/market/Cards.jsx'
+import { Photo } from '../../components/Photo.jsx'
 import { src } from '../../content/images.js'
 import { AiTag } from '../../ai/Assistant.jsx'
 import { byNewest, countBy, matches, productText, providerText, toggle, unique } from '../../lib/catalog.js'
@@ -149,7 +150,7 @@ export default function MarketHome() {
       : `${results.length} ${results.length > 1 ? 'prestataires' : 'prestataire'}`
 
   return (
-    <main className="market">
+    <main id="main" className="market">
       <section className="market-hero">
         <div className="app-wide">
           <div className="market-hero-head">
@@ -189,7 +190,7 @@ export default function MarketHome() {
                   onClick={() => toggleTile(cat)}
                   aria-pressed={activeTiles.includes(cat)}
                 >
-                  <img src={src(img, 200, 200)} width="100" height="100" alt="" loading="lazy" />
+                  <Photo src={src(img, 200, 200)} width="100" height="100" alt="" loading="lazy" />
                   <span>{cat}</span>
                 </button>
               </li>

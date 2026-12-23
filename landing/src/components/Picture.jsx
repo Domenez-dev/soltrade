@@ -1,10 +1,11 @@
 import { src, srcSet } from '../content/images.js'
+import { Photo } from './Photo.jsx'
 
 // `ratio` is width / height.
 export function Picture({ image, ratio, sizes, widths = [480, 768, 1080, 1440], priority = false, eager = false, className = '' }) {
   const largest = widths[widths.length - 1]
   return (
-    <img
+    <Photo
       className={`picture ${className}`}
       src={src(image.id, largest, Math.round(largest / ratio))}
       srcSet={srcSet(image.id, widths, ratio)}

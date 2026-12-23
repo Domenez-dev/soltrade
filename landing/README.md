@@ -13,11 +13,13 @@ npm run build    # static output in dist/
 
 | Route | What it is |
 | --- | --- |
-| `/` | Landing page |
+| `/` | Landing page: hero, news, AI search, showcase, the three steps. |
+| `/a-propos` | About SolTrade, plus the sections that used to be on the landing page. |
+| `/actualites`, `/actualites/:id` | Public. Articles with photos, filters and search, market prices, commodity exchange, fairs calendar, alerts. |
+| `/forum`, `/forum/:id` | Public. Categories, search, new discussion, threads with AI summary, replies, group discussions. |
 | `/connexion` | Login. No account backend yet: submitting explains that and points to the demo. |
 | `/marche` | Marketplace demo: products and providers, category tiles, AI recommendations, search, filters, sort, favourites, detail panel with AI summary, quote requests with vendor auto-replies. |
-| `/marche/actualites` | Actualité agricole: market prices, commodity exchange, fairs calendar, regulation, new products, AI briefs, alerts. |
-| `/marche/forum` | Forum: categories, search, new discussion, threads with AI summary, replies, group discussions. |
+| `/marche/actualites`, `/marche/forum` | Old addresses, redirected to the public pages. |
 | anything else | "Coming soon" page (sign-up, contact, importer demo…) |
 
 Search, filters and the tab are kept in the URL (`?onglet=prestataires&q=froid`), so a filtered view can be shared.
@@ -31,8 +33,10 @@ Hosting: this is a single-page app, so the server must send `index.html` for eve
 - `src/services/` — `db.ts` (data) and `ai.ts` (AI): where the backend plugs in.
 - `src/ai/` — the assistant UI, and the rules that stand in for the AI in the demo.
 - `src/lib/catalog.js` — search, formatting and price helpers.
-- `src/pages/` — one file per route. `src/sections/` — the parts of the landing page.
+- `src/pages/` — one file per route. `src/sections/` — the parts of the landing and About pages.
 - `src/components/` — shared UI. `components/market/` has the cards and the detail panel.
+- `src/components/Skeletons.jsx` — loading placeholders, one per page. `Loader.jsx` shows them for at least `LOADING_MS`
+  (1 second, only for show in the demo).
 - `src/content/` — static texts, links and images.
 
 ## Before going live

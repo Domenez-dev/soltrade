@@ -31,7 +31,7 @@ const feed = [
 
 export function Markets() {
   return (
-    <section className="section markets" aria-labelledby="markets-title">
+    <section id="marches" className="section markets" aria-labelledby="markets-title">
       <div className="container markets-grid">
         <div className="markets-media" data-reveal>
           <Picture image={images.market} ratio={4 / 5} widths={[480, 720, 960, 1200]} sizes="(min-width: 960px) 520px, 92vw" />
@@ -56,7 +56,7 @@ export function Markets() {
             ))}
           </ul>
           <p className="markets-more" data-reveal>
-            <Link to="/marche/actualites">Voir toute l’actualité →</Link>
+            <Link to="/actualites">Voir toute l’actualité →</Link>
           </p>
         </div>
       </div>

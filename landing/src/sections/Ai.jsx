@@ -11,7 +11,6 @@ const capabilities = [
   },
   {
     title: 'Des réponses automatiques pour les vendeurs',
-    trigger: true, // reveals the floating assistant
     text: 'Vous publiez vos tarifs, l’IA répond aux demandes de prix à votre place, même la nuit, puis vous les transmet.',
   },
   {
@@ -20,7 +19,7 @@ const capabilities = [
   },
 ]
 
-export function AiSection({ triggerRef }) {
+export function AiSection() {
   return (
     <section id="ia" className="section ai-section" aria-labelledby="ai-title">
       <div className="container ai-grid">
@@ -33,7 +32,7 @@ export function AiSection({ triggerRef }) {
           </h2>
           <ol className="ai-caps">
             {capabilities.map((c, i) => (
-              <li key={c.title} ref={c.trigger ? triggerRef : undefined} data-reveal>
+              <li key={c.title} data-reveal>
                 <span className="ai-cap-num">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <h3>{c.title}</h3>

@@ -18,7 +18,7 @@ const documents = [
 
 export function Resources() {
   return (
-    <section className="section resources" aria-labelledby="resources-title">
+    <section id="ressources" className="section resources" aria-labelledby="resources-title">
       <div className="container resources-grid">
         <div className="resources-copy" data-reveal>
           <h2 id="resources-title" className="section-title">

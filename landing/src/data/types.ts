@@ -134,7 +134,9 @@ export interface Article {
   type: NewsType
   title: string
   summary: string
+  /** Blocks separated by a blank line: text, "## heading", "> quote" or "![caption](photo id)" */
   body: string
+  /** Unsplash photo id, see content/images.js */
   image: string
   published_on: string
 }
