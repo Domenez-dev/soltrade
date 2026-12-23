@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Picture } from '../components/Picture.jsx'
+import { SmartSearch } from '../components/SmartSearch.jsx'
 import { services } from '../content/services.js'
 import { src } from '../content/images.js'
 import { products, providers } from '../demo/data.js'
@@ -54,6 +55,8 @@ export function Showcase() {
   return (
     <section id="vitrine" className="section showcase" aria-label="Vitrine commerciale et prestataires de services">
       <div className="container showcase-stack">
+        <SmartSearch />
+
         <div className="showcase-panel showcase-products" data-reveal>
           <div className="showcase-copy">
             <h2 className="section-title">Vitrine commerciale</h2>
