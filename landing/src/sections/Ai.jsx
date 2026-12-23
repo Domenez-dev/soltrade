@@ -6,8 +6,8 @@ const capabilities = [
     text: 'Un document d’export, une chambre froide libre, un devis : il répond tout de suite, en français, en arabe ou en anglais.',
   },
   {
-    title: 'L’essentiel, résumé',
-    text: 'Une longue discussion du forum, une réglementation de 12 pages : l’IA vous en donne l’essentiel en quelques lignes.',
+    title: 'Une recherche qui vous comprend',
+    text: '« J’ai besoin de tomates », « une chambre froide à Biskra » : écrivez comme vous parlez, l’IA trouve les produits ou les prestataires qui correspondent.',
   },
   {
     title: 'Des réponses automatiques pour les vendeurs',

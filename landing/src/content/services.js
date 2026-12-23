@@ -1,3 +1,4 @@
+// Services featured on the landing page (the marketplace lists every category).
 // `name` must match providers.category.
 export const services = [
   {
@@ -25,12 +26,6 @@ export const services = [
     includes: ['Conteneurs 20’ et 40’', 'Réservation de cale', 'Empotage surveillé', 'Suivi du conteneur'],
   },
   {
-    name: 'Fret aérien',
-    short: 'Pour les produits fragiles ou à forte valeur.',
-    text: 'Quand chaque jour compte : fruits rouges, herbes fraîches ou dattes haut de gamme livrés rapidement.',
-    includes: ['Palettisation aérienne', 'Froid à l’aéroport', 'Expédition rapide', 'Petits volumes'],
-  },
-  {
     name: 'Emballage et conditionnement',
     short: 'Cartons, plateaux et barquettes à votre marque.',
     text: 'Des emballages adaptés au produit, au transport et aux exigences de votre acheteur.',
@@ -41,11 +36,5 @@ export const services = [
     short: 'Analyses et préparation aux certifications.',
     text: 'Faites analyser vos lots avant le départ et préparez les certifications demandées par vos marchés.',
     includes: ['Résidus de pesticides', 'Microbiologie', 'Préparation GlobalG.A.P.', 'Rapports d’analyse'],
-  },
-  {
-    name: 'Stockage et entreposage',
-    short: 'Entrepôts secs et préparation de commandes.',
-    text: 'De la place pour vos palettes, près des ports et des zones de production, au mois ou à la saison.',
-    includes: ['Entrepôt sec', 'Entrepôt sous douane', 'Préparation de commandes', 'Étiquetage'],
   },
 ]

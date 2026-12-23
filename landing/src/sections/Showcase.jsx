@@ -54,8 +54,6 @@ export function Showcase() {
   return (
     <section id="vitrine" className="section showcase" aria-label="Vitrine commerciale et prestataires de services">
       <div className="container showcase-stack">
-        <SmartSearch />
-
         <div className="showcase-panel showcase-products" data-reveal>
           <div className="showcase-copy">
             <h2 className="section-title">Vitrine commerciale</h2>
@@ -68,7 +66,7 @@ export function Showcase() {
             {featured.map((p) => (
               <li key={p.id}>
                 <Link className="showcase-item" to={`/marche?q=${encodeURIComponent(p.name)}`}>
-                  <Picture image={{ id: p.image, alt: '' }} ratio={4 / 5} widths={[240, 360, 480]} sizes="(min-width: 1100px) 190px, 44vw" />
+                  <Picture image={{ id: p.image, alt: '' }} ratio={1} widths={[240, 360, 480]} sizes="(min-width: 1100px) 190px, 44vw" />
                   <strong>{p.name}</strong>
                   <span>
                     {p.region} · {fmt(p.quantity)} t
@@ -98,6 +96,10 @@ export function Showcase() {
             ))}
           </ul>
         </div>
+      </div>
+
+      <div className="container">
+        <SmartSearch />
       </div>
 
       <Drawer open={!!item} onClose={() => setSelected(null)} label={item?.name || 'Détail'}>
