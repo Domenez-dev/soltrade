@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Picture } from '../components/Picture.jsx'
 import { images } from '../content/images.js'
-import { FORUM_CATEGORIES } from '../demo/forum.js'
+import { FORUM_CATEGORIES } from '../data/types.ts'
 
 export function Network() {
   return (

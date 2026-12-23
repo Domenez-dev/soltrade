@@ -3,33 +3,19 @@ import { Link, Outlet, useLocation, useNavigate, useSearchParams } from 'react-r
 import { Logo } from '../../components/Brand.jsx'
 import { SiteFooter } from '../../components/SiteFooter.jsx'
 import { Assistant, AiMark } from '../../ai/Assistant.jsx'
-import { products, providers } from '../../demo/data.js'
-import { threads as seedThreads } from '../../demo/forum.js'
-import { Drawer, ProductDetail, ProviderDetail, RequestsList } from '../../demo/Detail.jsx'
+import { Drawer, ProductDetail, ProviderDetail, RequestsList } from '../../components/market/Detail.jsx'
+import { draftVendorReply } from '../../services/ai.ts'
+import {
+  createPost,
+  createRequest,
+  createThread,
+  getFavorites,
+  getProducts,
+  getProviders,
+  getThreads,
+  setFavorite,
+} from '../../services/db.ts'
 import { MarketContext } from './context.js'
-
-const FAV_KEY = 'soltrade-favoris'
-
-function useFavorites() {
-  const [favs, setFavs] = useState(() => {
-    try {
-      return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'))
-    } catch {
-      return new Set()
-    }
-  })
-  useEffect(() => {
-    localStorage.setItem(FAV_KEY, JSON.stringify([...favs]))
-  }, [favs])
-  const toggleFav = (id) =>
-    setFavs((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
-  return [favs, toggleFav]
-}
 
 const ROOT = '/marche'
 
@@ -40,17 +26,16 @@ export default function MarketLayout() {
   const onMarket = location.pathname === ROOT
   const providersTab = onMarket && params.get('onglet') === 'prestataires'
 
-  const [favs, toggleFav] = useFavorites()
+  const [favs, setFavs] = useState(() => new Set(getFavorites()))
   const [favsOnly, setFavsOnly] = useState(false)
   const [requests, setRequests] = useState([])
   const [viewed, setViewed] = useState([])
   const [selected, setSelected] = useState(null)
   const [assistantOpen, setAssistantOpen] = useState(false)
-  const [threads, setThreads] = useState(seedThreads)
+  const [threads, setThreads] = useState(getThreads)
 
   useEffect(() => {
     document.title = 'Espace client · SolTrade'
-    // The app UI runs on a smaller type scale than the landing page (see .is-app in theme.css).
     document.documentElement.classList.add('is-app')
     return () => document.documentElement.classList.remove('is-app')
   }, [])
@@ -58,7 +43,16 @@ export default function MarketLayout() {
   const ctx = useMemo(
     () => ({
       favs,
-      toggleFav,
+      toggleFav(id) {
+        const on = !favs.has(id)
+        setFavs((prev) => {
+          const next = new Set(prev)
+          if (on) next.add(id)
+          else next.delete(id)
+          return next
+        })
+        setFavorite(id, on)
+      },
       favsOnly,
       setFavsOnly,
       requests,
@@ -68,21 +62,22 @@ export default function MarketLayout() {
         setSelected({ kind, id })
         if (kind === 'product' || kind === 'provider') setViewed((v) => [...v.filter((x) => x !== id), id])
       },
-      sendRequest(req) {
-        const at = new Date().toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })
-        setRequests((prev) => [{ id: `${Date.now()}`, at, ...req }, ...prev])
+      async sendRequest(input) {
+        const request = await createRequest(input)
+        setRequests((prev) => [request, ...prev])
+        const auto_reply = await draftVendorReply(request)
+        setRequests((prev) => prev.map((r) => (r.id === request.id ? { ...r, auto_reply } : r)))
+        return auto_reply
       },
-      addThread(thread) {
+      async addThread(input) {
+        const thread = await createThread(input)
         setThreads((prev) => [thread, ...prev])
       },
-      addReply(threadId, post) {
-        setThreads((prev) =>
-          prev.map((t) => (t.id === threadId ? { ...t, posts: [...t.posts, post], lastActivity: 'à l’instant' } : t)),
-        )
+      async addReply(threadId, text) {
+        const post = await createPost(threadId, text)
+        setThreads((prev) => prev.map((t) => (t.id === threadId ? { ...t, posts: [...t.posts, post] } : t)))
       },
     }),
-    // toggleFav is recreated each render but only closes over setFavs.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [favs, favsOnly, requests, viewed, threads],
   )
 
@@ -99,9 +94,9 @@ export default function MarketLayout() {
 
   const item =
     selected?.kind === 'product'
-      ? products.find((p) => p.id === selected.id)
+      ? getProducts().find((p) => p.id === selected.id)
       : selected?.kind === 'provider'
-        ? providers.find((s) => s.id === selected.id)
+        ? getProviders().find((s) => s.id === selected.id)
         : null
 
   const navItems = [
@@ -201,7 +196,7 @@ export default function MarketLayout() {
               key={item.id}
               product={item}
               fav={favs.has(item.id)}
-              onFav={() => toggleFav(item.id)}
+              onFav={() => ctx.toggleFav(item.id)}
               onSend={ctx.sendRequest}
               onOpenItem={ctx.openItem}
             />
@@ -211,7 +206,7 @@ export default function MarketLayout() {
               key={item.id}
               provider={item}
               fav={favs.has(item.id)}
-              onFav={() => toggleFav(item.id)}
+              onFav={() => ctx.toggleFav(item.id)}
               onSend={ctx.sendRequest}
             />
           )}

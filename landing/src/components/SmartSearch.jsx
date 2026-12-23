@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AiMark } from '../ai/Assistant.jsx'
-import { interpretRequest, marketUrl } from '../ai/search.js'
+import { marketUrl } from '../lib/catalog.js'
+import { interpretRequest } from '../services/ai.ts'
 
-// Free-text request → the AI picks products or services and the keywords → marketplace.
 export function SmartSearch() {
   const navigate = useNavigate()
   const [text, setText] = useState('')

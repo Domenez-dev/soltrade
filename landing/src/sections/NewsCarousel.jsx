@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Picture } from '../components/Picture.jsx'
-import { articles, TYPE_CLASS } from '../demo/news.js'
+import { TYPE_CLASS, fmtDate } from '../lib/catalog.js'
+import { getArticles } from '../services/db.ts'
 import { src } from '../content/images.js'
-import { Drawer } from '../demo/Detail.jsx'
+import { Drawer } from '../components/market/Detail.jsx'
 
 function Chevron({ back }) {
   return (
@@ -13,8 +14,8 @@ function Chevron({ back }) {
   )
 }
 
-// A native scroll-snap row: swipe, trackpad and keyboard work without JS, the arrows only scroll it.
 export function NewsCarousel() {
+  const articles = getArticles()
   const track = useRef(null)
   const [edges, setEdges] = useState({ start: true, end: false })
   const [selected, setSelected] = useState(null)
@@ -73,7 +74,7 @@ export function NewsCarousel() {
               <div className="news-card-body">
                 <p className="article-meta">
                   <span className={`type-tag ${TYPE_CLASS[a.type]}`}>{a.type}</span>
-                  <time>{a.date}</time>
+                  <time>{fmtDate(a.published_on)}</time>
                 </p>
                 <h3>
                   <button type="button" onClick={() => setSelected(a)}>
@@ -96,7 +97,7 @@ export function NewsCarousel() {
             <header className="detail-head">
               <p className="article-meta">
                 <span className={`type-tag ${TYPE_CLASS[selected.type]}`}>{selected.type}</span>
-                <time>{selected.date}</time>
+                <time>{fmtDate(selected.published_on)}</time>
               </p>
               <h2 className="detail-title">{selected.title}</h2>
             </header>

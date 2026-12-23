@@ -50,7 +50,7 @@ const roles = [
 ]
 
 const SLIDE_MS = 760
-const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)' // ease-in-out
+const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)'
 
 function reducedMotion() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -72,7 +72,6 @@ export function Audience() {
       return
     }
 
-    // Every slide is laid out in the same grid cell, so both images can be measured now.
     const imgOut = media.current[from].querySelector('img')
     const imgIn = media.current[to].querySelector('img')
     const a = imgOut.getBoundingClientRect()
@@ -80,7 +79,7 @@ export function Audience() {
     let dx = a.left + a.width / 2 - (b.left + b.width / 2)
     const dy = a.top + a.height / 2 - (b.top + b.height / 2)
     const scale = a.height / b.height
-    // Stacked (mobile) layout: the image keeps its column, so give it a short slide in the right direction.
+    // Mobile: both images share a column, so use a short slide.
     if (Math.abs(dx) < 4) dx = (to > from ? 1 : -1) * Math.min(80, b.width * 0.18)
 
     busy.current = true
@@ -118,7 +117,7 @@ export function Audience() {
     )
 
     outImg.finished.finally(() => {
-      // Hide the old slide before dropping its animation, or it flashes back at full opacity for a frame.
+      // Hide the old slide first, or it flashes for a frame.
       flushSync(() => setLeaving(null))
       ;[imgOut, imgIn, texts.current[from], texts.current[to]].forEach((el) =>
         el.getAnimations().forEach((an) => an.cancel()),

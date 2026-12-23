@@ -1,4 +1,4 @@
-// What each provider category covers, in general terms. Keys match `category` in demo/data.js.
+// `name` must match providers.category.
 export const services = [
   {
     name: 'Chambres froides',

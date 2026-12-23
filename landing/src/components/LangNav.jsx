@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-// The Arabic and English versions do not exist yet: their links open the "coming soon" page.
+// /ar and /en do not exist yet: they open the "coming soon" page.
 const LANGS = [
   ['fr', 'FR', 'Français', '/'],
   ['ar', 'AR', 'العربية', '/ar'],
@@ -9,7 +9,6 @@ const LANGS = [
 ]
 const CURRENT = 'fr'
 
-// One button showing the current language; the others open in a small menu.
 export function LangNav({ className = '' }) {
   const ref = useRef(null)
   const [open, setOpen] = useState(false)

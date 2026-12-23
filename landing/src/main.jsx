@@ -6,7 +6,7 @@ import './app.css'
 import './theme.css'
 import App from './App.jsx'
 
-// Reveal animations only hide content once JS is running.
+// Lets the CSS hide data-reveal elements only when JS runs.
 document.documentElement.classList.add('js-reveal')
 
 createRoot(document.getElementById('root')).render(

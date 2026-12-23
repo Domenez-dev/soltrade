@@ -1,5 +1,4 @@
-// Invented partners, drawn here as stand-ins. Replace them with the logos of real
-// partners, with their permission, before the site goes public.
+// Invented partners, to replace before going public.
 const partners = [
   { name: 'Oasis Négoce', color: '#5e7552', mark: <path d="M20 3c8 9 12 15 12 21a12 12 0 0 1-24 0c0-6 4-12 12-21zm0 11c-4 5-6 8-6 11a6 6 0 0 0 6 6z" fillRule="evenodd" /> },
   { name: 'Numidia Fret', color: '#213a5c', mark: <path d="M4 26h32l-5 9H9zM10 23v-9h8v9zM20 23V9h8v14z" /> },
@@ -31,7 +30,7 @@ export function Partners() {
     <div className="partners" role="region" aria-label="Partenaires" data-reveal>
       <h3>Nos partenaires</h3>
       <div className="partners-window">
-        {/* The list is there twice so the loop has no visible seam. */}
+        {/* Rendered twice for a seamless loop. */}
         <div className="partners-belt">
           <Row />
           <Row hidden />

@@ -1,37 +1,29 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import {
-  products,
-  providers,
-  productCategories,
-  productRegions,
-  productCertifications,
-  providerCategories,
-  providerCities,
-} from '../../demo/data.js'
-import { matches, productText, providerText, toggle, countBy } from '../../demo/catalog.js'
-import { ProductCard, ProviderCard } from '../../demo/Cards.jsx'
+import { ProductCard, ProviderCard } from '../../components/market/Cards.jsx'
 import { src } from '../../content/images.js'
 import { AiTag } from '../../ai/Assistant.jsx'
-import { recommendProducts, providersForProduct } from '../../ai/smart.js'
+import { byNewest, countBy, matches, productText, providerText, toggle, unique } from '../../lib/catalog.js'
+import { recommendProducts, providersForProduct } from '../../services/ai.ts'
+import { getProducts, getProviders } from '../../services/db.ts'
 import { useMarket } from './context.js'
 
 const EMPTY_PRODUCT_FILTERS = { categories: [], regions: [], certifications: [], availability: 'all', minQty: 0 }
 const EMPTY_PROVIDER_FILTERS = { categories: [], cities: [], tariffOnly: false }
 
 const PRODUCT_SORTS = {
-  recent: ['Plus récents', (a, b) => a.postedDays - b.postedDays],
+  recent: ['Plus récents', byNewest],
   volume: ['Volume disponible', (a, b) => b.quantity - a.quantity],
   name: ['Nom (A → Z)', (a, b) => a.name.localeCompare(b.name, 'fr')],
 }
 const PROVIDER_SORTS = {
-  recent: ['Plus récents', (a, b) => a.postedDays - b.postedDays],
+  recent: ['Plus récents', byNewest],
   name: ['Nom (A → Z)', (a, b) => a.name.localeCompare(b.name, 'fr')],
 }
 
-// One photo per category tile, taken from the first listing in it.
-const productTiles = productCategories.map((c) => [c, products.find((p) => p.category === c).image])
-const providerTiles = providerCategories.map((c) => [c, providers.find((s) => s.category === c).image])
+// [category, photo of its first listing]
+const categoryTiles = (items) =>
+  unique(items.map((i) => i.category)).map((c) => [c, items.find((i) => i.category === c).image])
 
 function CheckGroup({ legend, options, selected, counts, onChange }) {
   return (
@@ -54,6 +46,10 @@ export default function MarketHome() {
   const query = params.get('q') || ''
   const { favs, toggleFav, favsOnly, setFavsOnly, viewed, openItem } = useMarket()
 
+  const products = getProducts()
+  const providers = getProviders()
+  const tiles = useMemo(() => categoryTiles(tab === 'products' ? products : providers), [tab, products, providers])
+
   const [pf, setPf] = useState(EMPTY_PRODUCT_FILTERS)
   const [sf, setSf] = useState(EMPTY_PROVIDER_FILTERS)
   const [sort, setSort] = useState({ products: 'recent', providers: 'recent' })
@@ -66,8 +62,8 @@ export default function MarketHome() {
     setParams(next, { replace: true })
   }
 
-  const productsInQuery = useMemo(() => products.filter((p) => matches(productText(p), query)), [query])
-  const providersInQuery = useMemo(() => providers.filter((s) => matches(providerText(s), query)), [query])
+  const productsInQuery = useMemo(() => products.filter((p) => matches(productText(p), query)), [products, query])
+  const providersInQuery = useMemo(() => providers.filter((s) => matches(providerText(s), query)), [providers, query])
 
   const productResults = useMemo(() => {
     const list = productsInQuery.filter(
@@ -121,7 +117,7 @@ export default function MarketHome() {
     setParam('q', '')
   }
 
-  // Recommendations (hidden while the visitor is searching or filtering).
+  // Hidden while searching or filtering.
   const showRecs = chips.length === 0
   const recs = useMemo(() => {
     if (tab === 'products') return recommendProducts({ favs, viewed }, 5)
@@ -139,7 +135,7 @@ export default function MarketHome() {
         .slice(0, 5)
         .map((s) => ({ item: s, reason: `Prix instantané · ${s.city}` })),
     }
-  }, [tab, favs, viewed])
+  }, [tab, favs, viewed, products, providers])
 
   const activeTiles = tab === 'products' ? pf.categories : sf.categories
   function toggleTile(cat) {
@@ -185,7 +181,7 @@ export default function MarketHome() {
           </div>
 
           <ul className="tiles" aria-label="Catégories">
-            {(tab === 'products' ? productTiles : providerTiles).map(([cat, img]) => (
+            {tiles.map(([cat, img]) => (
               <li key={cat}>
                 <button
                   type="button"
@@ -251,7 +247,7 @@ export default function MarketHome() {
             <>
               <CheckGroup
                 legend="Catégorie"
-                options={productCategories}
+                options={unique(products.map((p) => p.category))}
                 selected={pf.categories}
                 counts={countBy(productsInQuery, 'category')}
                 onChange={(v) => setPf({ ...pf, categories: v })}
@@ -285,14 +281,14 @@ export default function MarketHome() {
               </label>
               <CheckGroup
                 legend="Région"
-                options={productRegions}
+                options={unique(products.map((p) => p.region)).sort()}
                 selected={pf.regions}
                 counts={countBy(productsInQuery, 'region')}
                 onChange={(v) => setPf({ ...pf, regions: v })}
               />
               <CheckGroup
                 legend="Certifications"
-                options={productCertifications}
+                options={unique(products.flatMap((p) => p.certifications)).sort()}
                 selected={pf.certifications}
                 counts={countBy(productsInQuery, 'certifications')}
                 onChange={(v) => setPf({ ...pf, certifications: v })}
@@ -302,7 +298,7 @@ export default function MarketHome() {
             <>
               <CheckGroup
                 legend="Métier"
-                options={providerCategories}
+                options={unique(providers.map((s) => s.category))}
                 selected={sf.categories}
                 counts={countBy(providersInQuery, 'category')}
                 onChange={(v) => setSf({ ...sf, categories: v })}
@@ -317,7 +313,7 @@ export default function MarketHome() {
               </fieldset>
               <CheckGroup
                 legend="Ville"
-                options={providerCities}
+                options={unique(providers.map((s) => s.city)).sort()}
                 selected={sf.cities}
                 counts={countBy(providersInQuery, 'city')}
                 onChange={(v) => setSf({ ...sf, cities: v })}

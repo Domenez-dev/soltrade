@@ -12,7 +12,6 @@ import { AiSection } from '../sections/Ai.jsx'
 import { SiteFooter } from '../components/SiteFooter.jsx'
 import { Assistant } from '../ai/Assistant.jsx'
 
-// Fade/rise elements marked data-reveal once, as they enter the viewport.
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll('[data-reveal]')
@@ -36,10 +35,7 @@ function useReveal() {
   }, [])
 }
 
-// True once the top of the given element has entered the viewport (or been
-// scrolled past), false again while it is still below the fold. A scroll check
-// rather than an IntersectionObserver, so jumps across the element (anchor
-// links, restored scroll) are caught too.
+// Scroll check, not IntersectionObserver, so anchor jumps past the element count too.
 function useReached(ref) {
   const [reached, setReached] = useState(false)
   useEffect(() => {
@@ -66,7 +62,6 @@ function useReached(ref) {
 
 export default function Landing() {
   useReveal()
-  // The floating assistant only appears once the visitor reaches the "réponses automatiques" capability.
   const aiTrigger = useRef(null)
   const launcherVisible = useReached(aiTrigger)
   useEffect(() => {

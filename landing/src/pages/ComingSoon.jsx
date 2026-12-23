@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Logo } from '../components/Brand.jsx'
 
-// Placeholder for routes the app does not have yet (sign-up, contact, legal…).
 export default function ComingSoon() {
   return (
     <div className="soon">

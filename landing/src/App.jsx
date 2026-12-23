@@ -4,7 +4,6 @@ import Landing from './pages/Landing.jsx'
 import Login from './pages/Login.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 
-// The marketplace is only downloaded when someone opens it, so the landing page stays light.
 const MarketLayout = lazy(() => import('./pages/market/MarketLayout.jsx'))
 const MarketHome = lazy(() => import('./pages/market/MarketHome.jsx'))
 const News = lazy(() => import('./pages/market/News.jsx'))
@@ -33,7 +32,6 @@ export default function App() {
             <Route path="forum" element={<ForumList />} />
             <Route path="forum/:id" element={<ForumThread />} />
           </Route>
-          {/* Old address of the marketplace. */}
           <Route path="/demo/client/*" element={<Navigate to="/marche" replace />} />
           <Route path="*" element={<ComingSoon />} />
         </Routes>

@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { NEWS_TYPES, TYPE_CLASS, prices, commodities, fairs, articles } from '../../demo/news.js'
-import { fmt } from '../../demo/catalog.js'
+import { NEWS_TYPES } from '../../data/types.ts'
+import { TYPE_CLASS, fmt, fmtDate, fmtDay, fmtMonth } from '../../lib/catalog.js'
+import { summarizeNews } from '../../services/ai.ts'
+import { getArticles, getCommodities, getFairs, getMarketPrices } from '../../services/db.ts'
 import { AiTag } from '../../ai/Assistant.jsx'
 
 function Change({ value }) {
@@ -32,6 +34,10 @@ function QuoteTable({ caption, rows, cols }) {
 }
 
 export default function News() {
+  const articles = getArticles()
+  const prices = getMarketPrices()
+  const commodities = getCommodities()
+  const fairs = getFairs()
   const [type, setType] = useState('Tout')
   const [alerts, setAlerts] = useState(() => new Set())
   const [fairAlerts, setFairAlerts] = useState(() => new Set())
@@ -84,15 +90,9 @@ export default function News() {
                 Cette semaine, en bref <AiTag>Résumé IA</AiTag>
               </h2>
               <ul>
-                <li>
-                  Tomate en hausse de {fmt(prices[0].change)} % à {prices[0].market}, clémentine en léger recul à{' '}
-                  {prices[1].market}.
-                </li>
-                <li>Huile d’olive : les cours progressent de {fmt(commodities[3].change)} % en une semaine.</li>
-                <li>Réglementation : nouvelles limites de résidus sur agrumes et certificat phytosanitaire électronique.</li>
-                <li>
-                  Prochain salon : {fairs[0].name}, {fairs[0].city}, le {fairs[0].day} {fairs[0].month}.
-                </li>
+                {summarizeNews({ prices, commodities, fairs }).map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
               </ul>
             </section>
 
@@ -103,7 +103,7 @@ export default function News() {
                 <li key={a.id} className="article">
                   <p className="article-meta">
                     <span className={`type-tag ${TYPE_CLASS[a.type]}`}>{a.type}</span>
-                    <time>{a.date}</time>
+                    <time>{fmtDate(a.published_on)}</time>
                   </p>
                   <h3 className="article-title">{a.title}</h3>
                   <p className="article-summary">
@@ -125,7 +125,7 @@ export default function News() {
                   caption="Prix sur les marchés de gros"
                   cols={['Produit', 'Prix', 'Semaine']}
                   rows={prices.map((r) => (
-                    <tr key={r.product}>
+                    <tr key={r.id}>
                       <th scope="row">
                         {r.product}
                         <span>{r.market}</span>
@@ -147,7 +147,7 @@ export default function News() {
                   caption="Bourse de marchandises"
                   cols={['Matière', 'Cours', 'Semaine']}
                   rows={commodities.map((r) => (
-                    <tr key={r.name}>
+                    <tr key={r.id}>
                       <th scope="row">
                         {r.name}
                         <span>{r.place}</span>
@@ -172,8 +172,8 @@ export default function News() {
                   {fairs.map((f) => (
                     <li key={f.id}>
                       <span className="fair-date">
-                        <strong>{f.day}</strong>
-                        {f.month}
+                        <strong>{fmtDay(f.starts_on)}</strong>
+                        {fmtMonth(f.starts_on)}
                       </span>
                       <span className="fair-info">
                         <strong>{f.name}</strong>

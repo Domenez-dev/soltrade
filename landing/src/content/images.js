@@ -1,8 +1,4 @@
-// Every image on the page has one job, listed here with its role.
-// These are Unsplash photos used as stand-ins (free licence, hotlinked from
-// their CDN). Replace each with a real photo from SolTrade's own members,
-// a producer's packing station, a partner's cold room, a real shipment,
-// as soon as you have them: real photos earn more trust than stock.
+// Unsplash stand-ins, to replace with real photos.
 
 const UNSPLASH = 'https://images.unsplash.com/photo-'
 
@@ -18,12 +14,10 @@ export function srcSet(id, widths, ratio) {
 }
 
 export const images = {
-  // Hero, full width: the moment a harvest becomes a shipment.
   hero: {
     id: '1771904866888-62b50c8c49f7',
     alt: "Palox remplis d'oranges fraîchement récoltées, alignés au bord d'un verger avant le chargement",
   },
-  // Hero stamp: the product itself, framed as a postage stamp.
   stamp: {
     id: '1642073537056-20608544f111',
     alt: 'Régime de dattes mûres encore accroché au palmier',
@@ -53,7 +47,7 @@ export const images = {
     alt: 'Porte-conteneurs chargé par des grues dans un port, à la tombée de la nuit',
   },
   closing: {
-    id: '1590496793907-4d66e2994b4d', // heavily dimmed behind the closing block
+    id: '1590496793907-4d66e2994b4d',
     alt: '',
   },
 }

@@ -1,16 +1,14 @@
-// "IA" features of the demo, computed from the listing data so they stay
-// consistent: listing summaries, recommendations and vendor auto-replies.
-// In production these would come from the AI service; the shapes stay the same.
-
-import { products, providers, CURRENCY } from '../demo/data.js'
-import { estimate, fmt, minQty, plural } from '../demo/catalog.js'
+// Demo summaries, recommendations and vendor replies, computed from the data.
+// Called only by services/ai.ts.
+import { CURRENCY, byNewest, daysSince, estimate, fmt, fmtDay, fmtMonth, minQty, plural } from '../lib/catalog.js'
+import { getProducts, getProviders } from '../services/db.ts'
 
 const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1)
 
 export function summarizeProduct(p) {
   const when = p.availability === 'now' ? `disponibles maintenant (${lower(p.period)})` : `attendues à partir de ${lower(p.period.split(' à ')[0].trim())}`
   const certs = p.certifications.length ? ` Certifié ${p.certifications.join(', ')}.` : ''
-  return `${fmt(p.quantity)} t de ${lower(p.name)} (${lower(p.variety)}), ${when} à ${p.city}.${certs} Commande minimum : ${p.minOrder}. Prix : ${lower(p.price)}.`
+  return `${fmt(p.quantity)} t de ${lower(p.name)} (${lower(p.variety)}), ${when} à ${p.city}.${certs} Commande minimum : ${p.min_order}. Prix : ${lower(p.price)}.`
 }
 
 export function summarizeProvider(s) {
@@ -21,7 +19,26 @@ export function summarizeProvider(s) {
   return `${s.category} à ${s.city} : ${first}. ${price}`
 }
 
-// Rough proximity between production regions and provider cities.
+export function summarizeNews({ prices, commodities, fairs }) {
+  const [tomato, clementine] = prices
+  const oil = commodities.find((c) => c.name.startsWith('Huile d’olive'))
+  const [fair] = fairs
+  return [
+    `Tomate en hausse de ${fmt(tomato.change)} % à ${tomato.market}, clémentine en léger recul à ${clementine.market}.`,
+    `Huile d’olive : les cours progressent de ${fmt(oil.change)} % en une semaine.`,
+    'Réglementation : nouvelles limites de résidus sur agrumes et certificat phytosanitaire électronique.',
+    `Prochain salon : ${fair.name}, ${fair.city}, le ${fmtDay(fair.starts_on)} ${fmtMonth(fair.starts_on)}.`,
+  ]
+}
+
+export function summarizeRequests(requests) {
+  const sent = requests.length
+  const answered = requests.filter((r) => r.auto_reply).length
+  const s = (n) => (n > 1 ? 's' : '')
+  return `${sent} demande${s(sent)} envoyée${s(sent)}, ${answered} réponse${s(answered)} automatique${s(answered)} reçue${s(answered)}. Les vendeurs confirment leurs prix sous 24 h.`
+}
+
+// Provider cities near each production region.
 const REGION_CITIES = {
   Biskra: ['Biskra'],
   'El Oued': ['El Oued', 'Biskra'],
@@ -34,11 +51,10 @@ const REGION_CITIES = {
   Djelfa: ['Alger'],
 }
 
-// Providers useful to ship a given lot: nearby cold storage and transport, then transit.
 export function providersForProduct(p, limit = 3) {
   const near = REGION_CITIES[p.region] || []
   const perishable = !['Huiles et olives', 'Fruits secs'].includes(p.category)
-  return providers
+  return getProviders()
     .map((s) => {
       let score = 0
       const reasons = []
@@ -62,7 +78,7 @@ export function providersForProduct(p, limit = 3) {
 }
 
 export function similarProducts(p, limit = 3) {
-  return products
+  return getProducts()
     .filter((o) => o.id !== p.id)
     .map((o) => ({
       item: o,
@@ -75,15 +91,19 @@ export function similarProducts(p, limit = 3) {
 
 // Recommendations from what the visitor favourited and opened.
 export function recommendProducts({ favs, viewed }, limit = 4) {
+  const products = getProducts()
   const seen = products.filter((p) => favs.has(p.id) || viewed.includes(p.id))
   if (!seen.length) {
     return {
       reasonTitle: 'Disponibles maintenant et publiés récemment',
       items: products
         .filter((p) => p.availability === 'now')
-        .sort((a, b) => a.postedDays - b.postedDays)
+        .sort(byNewest)
         .slice(0, limit)
-        .map((p) => ({ item: p, reason: `Publié ${p.postedDays === 0 ? 'aujourd’hui' : `il y a ${p.postedDays} j`}` })),
+        .map((p) => {
+          const days = daysSince(p.created_at)
+          return { item: p, reason: `Publié ${days === 0 ? 'aujourd’hui' : `il y a ${days} j`}` }
+        }),
     }
   }
   const cats = new Map()
@@ -111,12 +131,11 @@ export function recommendProducts({ favs, viewed }, limit = 4) {
   return { reasonTitle: `D’après vos favoris et vos consultations (dont ${anchor.name})`, items }
 }
 
-// Instant answer a vendor's AI sends back when a request arrives.
-export function vendorAutoReply({ kind, itemId, quantite }) {
-  const s = providers.find((x) => x.id === itemId)
+export function vendorAutoReply({ kind, item_id, quantity }) {
+  const s = getProviders().find((x) => x.id === item_id)
   if (s) {
     if (s.tariff) {
-      const nums = (quantite || '').match(/\d+/g)?.map(Number) || []
+      const nums = (quantity || '').match(/\d+/g)?.map(Number) || []
       const qty = nums[0] || minQty(s.tariff)
       const dur = s.tariff.duration ? nums[1] || 1 : 1
       const total = estimate(s.tariff, qty, dur)
@@ -126,9 +145,9 @@ export function vendorAutoReply({ kind, itemId, quantite }) {
     }
     return `Bonjour, merci pour votre demande. Nos tarifs dépendent de la destination et de la période : un responsable vous envoie un devis détaillé sous 24 h.`
   }
-  const p = products.find((x) => x.id === itemId)
+  const p = getProducts().find((x) => x.id === item_id)
   if (p) {
-    const what = kind === 'Échantillon' ? 'Nous pouvons préparer un échantillon cette semaine.' : `Le lot est ${p.availability === 'now' ? 'disponible' : `attendu (${lower(p.period)})`}, ${fmt(p.quantity)} t, minimum ${p.minOrder}.`
+    const what = kind === 'Échantillon' ? 'Nous pouvons préparer un échantillon cette semaine.' : `Le lot est ${p.availability === 'now' ? 'disponible' : `attendu (${lower(p.period)})`}, ${fmt(p.quantity)} t, minimum ${p.min_order}.`
     return `Bonjour, merci pour votre intérêt. ${what} ${p.producer} vous confirme le prix et la date de chargement sous 24 h.`
   }
   return 'Merci, votre demande a bien été reçue.'

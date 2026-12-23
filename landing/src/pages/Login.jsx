@@ -9,8 +9,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
   const [notice, setNotice] = useState(false)
 
-  // No account backend yet: the form explains that and points to the open marketplace
-  // instead of pretending to sign anyone in. Nothing typed here is stored or sent.
+  // TODO: Supabase Auth. For now nothing is stored or sent.
   function handleSubmit(e) {
     e.preventDefault()
     setNotice(true)

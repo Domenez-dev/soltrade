@@ -1,9 +1,6 @@
 import { src, srcSet } from '../content/images.js'
 
-/**
- * Responsive photo with a fixed aspect ratio (no layout shift).
- * `ratio` is width / height; `sizes` follows the <img sizes> syntax.
- */
+// `ratio` is width / height.
 export function Picture({ image, ratio, sizes, widths = [480, 768, 1080, 1440], priority = false, eager = false, className = '' }) {
   const largest = widths[widths.length - 1]
   return (

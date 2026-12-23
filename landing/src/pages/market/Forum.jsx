@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { FORUM_CATEGORIES } from '../../demo/forum.js'
-import { matches } from '../../demo/catalog.js'
-import { Avatar } from '../../demo/Cards.jsx'
+import { FORUM_CATEGORIES } from '../../data/types.ts'
+import { matches, timeAgo } from '../../lib/catalog.js'
+import { Avatar } from '../../components/market/Cards.jsx'
 import { AiTag } from '../../ai/Assistant.jsx'
 import { useMarket } from './context.js'
 
-const ME = { name: 'Mon compte', role: 'Acheteur', city: 'Alger' }
+const lastActivity = (thread) => timeAgo(thread.posts.at(-1).created_at)
 
 function NewThread({ onCreate, onCancel }) {
   return (
@@ -96,15 +96,7 @@ export function ForumList() {
               <NewThread
                 onCancel={() => setComposing(false)}
                 onCreate={(d) => {
-                  addThread({
-                    id: `t-${Date.now()}`,
-                    title: d.title,
-                    category: d.category,
-                    author: ME,
-                    lastActivity: 'à l’instant',
-                    summary: ['Nouvelle discussion, en attente de réponses.'],
-                    posts: [{ author: ME.name, role: `${ME.role} · ${ME.city}`, when: 'à l’instant', text: d.text }],
-                  })
+                  addThread(d)
                   setComposing(false)
                 }}
               />
@@ -124,7 +116,7 @@ export function ForumList() {
                   <div className="thread-main">
                     <p className="thread-meta">
                       <span className="type-tag t-navy">{t.category}</span>
-                      {t.group && <span className="type-tag t-green">Groupe · {t.group.members} membres</span>}
+                      {t.group_members && <span className="type-tag t-green">Groupe · {t.group_members} membres</span>}
                     </p>
                     <h2 className="thread-title">
                       <Link to={`/marche/forum/${t.id}`}>{t.title}</Link>
@@ -139,7 +131,7 @@ export function ForumList() {
                   <div className="thread-stats">
                     <strong>{t.posts.length - 1}</strong>
                     <span>réponse{t.posts.length - 1 > 1 ? 's' : ''}</span>
-                    <span className="thread-when">{t.lastActivity}</span>
+                    <span className="thread-when">{lastActivity(t)}</span>
                   </div>
                 </li>
               ))}
@@ -179,7 +171,7 @@ export function ForumThread() {
           </Link>
           <p className="thread-meta">
             <span className="type-tag t-navy">{t.category}</span>
-            {t.group && <span className="type-tag t-green">Discussion de groupe · {t.group.members} membres</span>}
+            {t.group_members && <span className="type-tag t-green">Discussion de groupe · {t.group_members} membres</span>}
           </p>
           <h1 className="app-title thread-h1">{t.title}</h1>
 
@@ -193,12 +185,16 @@ export function ForumThread() {
           </section>
 
           <ol className="posts">
-            {t.posts.map((p, i) => (
-              <li key={i} className="post">
-                <Avatar name={p.author} size={40} />
+            {t.posts.map((p) => (
+              <li key={p.id} className="post">
+                <Avatar name={p.author.name} size={40} />
                 <div>
                   <p className="post-by">
-                    <strong>{p.author}</strong> <span>{p.role}</span> <time>{p.when}</time>
+                    <strong>{p.author.name}</strong>{' '}
+                    <span>
+                      {p.author.role} · {p.author.city}
+                    </span>{' '}
+                    <time dateTime={p.created_at}>{timeAgo(p.created_at)}</time>
                   </p>
                   <p className="post-text">{p.text}</p>
                 </div>
@@ -211,7 +207,7 @@ export function ForumThread() {
             onSubmit={(e) => {
               e.preventDefault()
               if (!draft.trim()) return
-              addReply(t.id, { author: ME.name, role: `${ME.role} · ${ME.city}`, when: 'à l’instant', text: draft.trim() })
+              addReply(t.id, draft.trim())
               setDraft('')
             }}
           >
@@ -236,7 +232,7 @@ export function ForumThread() {
                   <li key={r.id}>
                     <Link to={`/marche/forum/${r.id}`}>{r.title}</Link>
                     <span>
-                      {r.posts.length - 1} réponses · {r.lastActivity}
+                      {r.posts.length - 1} réponses · {lastActivity(r)}
                     </span>
                   </li>
                 ))}

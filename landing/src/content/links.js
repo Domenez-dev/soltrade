@@ -1,4 +1,3 @@
-// Where the page sends people. The sign-up flow lives in the app, not here.
 export const SIGNUP_URL = '/inscription'
 export const LOGIN_URL = '/connexion'
 export const CONTACT_EMAIL = 'contact@soltrade.dz'

@@ -7,7 +7,6 @@ const topics = [
   ['Guides pratiques', 'Écrits pour les producteurs qui débutent à l’export comme pour les exportateurs.'],
 ]
 
-// Commonly requested export documents (general knowledge, not platform data).
 const documents = [
   'Facture commerciale',
   'Liste de colisage',

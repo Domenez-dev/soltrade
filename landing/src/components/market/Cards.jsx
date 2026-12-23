@@ -1,6 +1,6 @@
-import { src, srcSet } from '../content/images.js'
-import { fmt, tariffLabel } from './catalog.js'
-import { initials, avatarColor } from '../pages/market/context.js'
+import { src, srcSet } from '../../content/images.js'
+import { fmt, tariffLabel } from '../../lib/catalog.js'
+import { initials, avatarColor } from '../../pages/market/context.js'
 
 function CardImage({ id, alt }) {
   return (

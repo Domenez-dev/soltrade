@@ -27,7 +27,6 @@ export function Header() {
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      {/* Full-bleed background photo, darkened by .hero::before so the text stays readable. */}
       <img
         className="hero-bg"
         src={src(images.hero.id, 1920)}

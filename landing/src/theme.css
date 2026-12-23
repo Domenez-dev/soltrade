@@ -1,7 +1,4 @@
-/* ------------------------------------------------------------------
-   Rounder shapes, wider use of the palette, the AI layer, the footer
-   and the marketplace pages. Loaded after index.css and app.css.
-------------------------------------------------------------------- */
+/* Colour theme, AI, footer and marketplace. Loaded last. */
 
 /* ---------- Landing: shapes & colour ---------- */
 
@@ -291,7 +288,7 @@
   }
 }
 
-/* Language menu: in the landing header, and in the compact footer of the client space */
+/* Language menu */
 .lang-nav {
   position: relative;
   width: max-content;
@@ -459,7 +456,7 @@
 .news-card:hover .picture {
   transform: scale(1.03);
 }
-/* See-through navy that fades up into the photo, dense enough for the text to read. */
+/* Navy fade over the photo */
 .news-card-body {
   width: 100%;
   padding: 6rem 1.4rem 1.4rem;
@@ -2251,9 +2248,7 @@ body:has(.filters.is-open) .ai-launcher {
   }
 }
 
-/* ---------- Compact marketplace ----------
-   The app is a working tool, so it runs denser than the landing page:
-   a smaller root size scales every rem, then the vw-based sizes are capped. */
+/* ---------- Compact marketplace: smaller root size ---------- */
 
 html.is-app {
   font-size: 90%;
@@ -2558,7 +2553,7 @@ html.is-app {
   }
 }
 
-/* Landing: the launcher waits until the visitor reaches the "Poser une question" button, then pops in. */
+/* Landing: launcher hidden until revealed */
 .ai-launcher.is-waiting {
   opacity: 0;
   visibility: hidden;

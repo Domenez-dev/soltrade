@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { reply, MARKET_SUGGESTIONS, LANDING_SUGGESTIONS } from './engine.js'
+import { askAssistant } from '../services/ai.ts'
+import { MARKET_SUGGESTIONS, LANDING_SUGGESTIONS } from './suggestions.js'
 
 export function AiMark({ size = 18 }) {
-  // Speech bubble with a small "spark": the assistant's mark across the product.
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="ai-mark">
       <path
@@ -32,10 +32,7 @@ const INTRO = {
     'Bonjour ! Je suis l’assistant SolTrade. Posez-moi une question sur la plateforme, l’export ou les prestataires.',
 }
 
-/**
- * Floating support assistant. `open`/`onOpenChange` are optional, so another
- * button (e.g. in the marketplace nav) can open it.
- */
+// Pass `open`/`onOpenChange` to control it from another button.
 export function Assistant({ context = 'market', onOpenItem, open: openProp, onOpenChange, launcherVisible }) {
   const [openState, setOpenState] = useState(false)
   const open = openProp ?? openState
@@ -43,7 +40,7 @@ export function Assistant({ context = 'market', onOpenItem, open: openProp, onOp
   const [messages, setMessages] = useState([
     { from: 'ai', text: INTRO[context], suggestions: context === 'market' ? MARKET_SUGGESTIONS : LANDING_SUGGESTIONS },
   ])
-  // `launcherVisible` left out: the launcher is always there. Given: it waits off screen and pops in.
+  // Without `launcherVisible` the launcher is always shown.
   const reveal = launcherVisible === undefined ? '' : launcherVisible ? 'is-revealed' : 'is-waiting'
   const [draft, setDraft] = useState('')
   const [typing, setTyping] = useState(false)
@@ -65,16 +62,15 @@ export function Assistant({ context = 'market', onOpenItem, open: openProp, onOp
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  function ask(text) {
+  async function ask(text) {
     const q = text.trim()
     if (!q || typing) return
     setMessages((m) => [...m, { from: 'me', text: q }])
     setDraft('')
     setTyping(true)
-    setTimeout(() => {
-      setMessages((m) => [...m, { from: 'ai', ...reply(q, context) }])
-      setTyping(false)
-    }, 450)
+    const answer = await askAssistant(q, context)
+    setMessages((m) => [...m, { from: 'ai', ...answer }])
+    setTyping(false)
   }
 
   return (

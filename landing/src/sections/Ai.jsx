@@ -11,7 +11,7 @@ const capabilities = [
   },
   {
     title: 'Des réponses automatiques pour les vendeurs',
-    trigger: true, // the floating assistant pops in when this one reaches the screen
+    trigger: true, // reveals the floating assistant
     text: 'Vous publiez vos tarifs, l’IA répond aux demandes de prix à votre place, même la nuit, puis vous les transmet.',
   },
   {

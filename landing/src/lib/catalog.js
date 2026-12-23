@@ -1,4 +1,4 @@
-import { CURRENCY } from './data.js'
+export const CURRENCY = 'DA'
 
 // Accent- and case-insensitive search: every word typed must appear somewhere.
 export const normalize = (s) =>
@@ -35,6 +35,49 @@ export function tariffLabel(t) {
 export function estimate(t, qty, duration) {
   const d = t.duration ? duration : 1
   return t.price * qty * d
+}
+
+const HOUR = 3_600_000
+
+export function timeAgo(iso) {
+  const ms = Date.now() - new Date(iso)
+  if (ms < 60_000) return 'à l’instant'
+  if (ms < HOUR) return `il y a ${Math.floor(ms / 60_000)} min`
+  if (ms < 24 * HOUR) return `il y a ${Math.floor(ms / HOUR)} h`
+  return `il y a ${daysSince(iso)} j`
+}
+
+export const daysSince = (iso) => Math.floor((Date.now() - new Date(iso)) / (24 * HOUR))
+
+// 'YYYY-MM-DD' is parsed as UTC, so it must be displayed in UTC too.
+const dateFormat = (options) => {
+  const f = new Intl.DateTimeFormat('fr-FR', { ...options, timeZone: 'UTC' })
+  return (date) => f.format(new Date(date))
+}
+export const fmtDate = dateFormat({ dateStyle: 'medium' })
+export const fmtDay = dateFormat({ day: '2-digit' })
+export const fmtMonth = dateFormat({ month: 'short' })
+
+export const fmtDateTime = (iso) => new Date(iso).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })
+
+export const byNewest = (a, b) => b.created_at.localeCompare(a.created_at)
+
+export const unique = (values) => [...new Set(values)]
+
+export function marketUrl({ type, query }) {
+  const params = new URLSearchParams()
+  if (type === 'prestation') params.set('onglet', 'prestataires')
+  if (query) params.set('q', query)
+  return `/marche?${params}`
+}
+
+// Tag colour of each news type (.type-tag in theme.css).
+export const TYPE_CLASS = {
+  'Prix et cours': 't-red',
+  'Bourse de marchandises': 't-navy',
+  'Salons et foires': 't-kraft',
+  'Lois et réglementation': 't-burgundy',
+  'Nouveaux produits': 't-green',
 }
 
 export function toggle(list, value) {

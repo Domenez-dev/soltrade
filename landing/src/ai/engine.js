@@ -1,12 +1,8 @@
-// Demo support assistant. Answers come from simple intent rules over the demo
-// data (no model is called), so the demo works offline and stays predictable.
-// The production assistant would call the AI service with the same inputs.
-
+// Demo assistant: intent rules over the demo data. Called only by services/ai.ts.
 import { CONTACT_URL } from '../content/links.js'
-import { products, providers, CURRENCY } from '../demo/data.js'
-import { prices, commodities, fairs, articles } from '../demo/news.js'
-import { threads } from '../demo/forum.js'
-import { normalize, productText, providerText, estimate, fmt, plural, minQty } from '../demo/catalog.js'
+import { CURRENCY, normalize, productText, providerText, estimate, fmt, fmtDay, fmtMonth, plural, minQty } from '../lib/catalog.js'
+import { getArticles, getCommodities, getFairs, getMarketPrices, getProducts, getProviders, getThreads } from '../services/db.ts'
+import { LANDING_SUGGESTIONS, MARKET_SUGGESTIONS } from './suggestions.js'
 
 const STOP = new Set(
   'je tu il nous vous on les des du de la le un une et ou a au aux en pour par sur avec dans est sont cherche trouve trouver veux voudrais besoin quel quelle quels quelles qui que quoi me moi mon ma mes vos votre y ai avez as bonjour svp merci il-y-a combien prix tarif tarifs cout coute'.split(
@@ -41,20 +37,6 @@ function findProviderCategory(t) {
 const productLink = (p) => ({ kind: 'product', id: p.id, label: p.name, meta: `${fmt(p.quantity)} t · ${p.city}` })
 const providerLink = (s) => ({ kind: 'provider', id: s.id, label: s.name, meta: `${s.category} · ${s.city}` })
 
-export const MARKET_SUGGESTIONS = [
-  'Dattes bio disponibles',
-  'Chambre froide à Biskra pour 20 palettes 3 semaines',
-  'Prix de la tomate cette semaine',
-  'Résume la discussion la plus active du forum',
-]
-
-export const LANDING_SUGGESTIONS = [
-  'Comment ça marche ?',
-  'Que fait l’IA de SolTrade ?',
-  'Je cherche une chambre froide',
-  'Quels documents pour exporter ?',
-]
-
 export function reply(input, context = 'market') {
   const t = normalize(input)
   const words = keywords(t)
@@ -68,16 +50,19 @@ export function reply(input, context = 'market') {
 
   if (context === 'landing') return landingReply(t)
 
+  const products = getProducts()
+  const providers = getProviders()
+
   // Summaries
   if (has(t, 'resum', 'en bref', 'synthese')) {
     if (has(t, 'actu', 'news', 'loi', 'reglement')) {
-      const items = articles.slice(0, 3)
+      const items = getArticles().slice(0, 3)
       return {
         text: `L’essentiel de l’actualité agricole :\n${items.map((a) => `• ${a.summary}`).join('\n')}`,
         links: [{ to: '/marche/actualites', label: 'Ouvrir l’actualité agricole' }],
       }
     }
-    const th = threads[0]
+    const th = getThreads()[0]
     return {
       text: `Résumé de « ${th.title} » (${th.posts.length} messages) :\n${th.summary.map((s) => `• ${s}`).join('\n')}`,
       links: [{ to: `/marche/forum/${th.id}`, label: 'Lire la discussion' }],
@@ -114,8 +99,8 @@ export function reply(input, context = 'market') {
 
   // Market prices and commodities
   if (has(t, 'prix', 'cours', 'bourse', 'cotation')) {
-    const row = prices.find((p) => words.some((w) => normalize(p.product).includes(w.replace(/s$/, ''))))
-    const com = commodities.find((c) => words.some((w) => normalize(c.name).includes(w.replace(/s$/, ''))))
+    const row = getMarketPrices().find((p) => words.some((w) => normalize(p.product).includes(w.replace(/s$/, ''))))
+    const com = getCommodities().find((c) => words.some((w) => normalize(c.name).includes(w.replace(/s$/, ''))))
     const hit = row || com
     if (hit) {
       const label = row ? `${row.product} à ${row.market}` : `${com.name} (${com.place})`
@@ -128,7 +113,7 @@ export function reply(input, context = 'market') {
 
   if (has(t, 'salon', 'foire', 'evenement')) {
     return {
-      text: `Prochains salons et foires :\n${fairs.slice(0, 3).map((f) => `• ${f.day} ${f.month} : ${f.name}, ${f.city}`).join('\n')}`,
+      text: `Prochains salons et foires :\n${getFairs().slice(0, 3).map((f) => `• ${fmtDay(f.starts_on)} ${fmtMonth(f.starts_on)} : ${f.name}, ${f.city}`).join('\n')}`,
       links: [{ to: '/marche/actualites', label: 'Voir le calendrier' }],
     }
   }
@@ -136,7 +121,7 @@ export function reply(input, context = 'market') {
   if (has(t, 'forum', 'discussion', 'groupe')) {
     return {
       text: 'Discussions actives en ce moment :',
-      links: threads.slice(0, 3).map((th) => ({ to: `/marche/forum/${th.id}`, label: th.title })),
+      links: getThreads().slice(0, 3).map((th) => ({ to: `/marche/forum/${th.id}`, label: th.title })),
     }
   }
 

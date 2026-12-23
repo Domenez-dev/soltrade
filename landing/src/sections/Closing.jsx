@@ -2,32 +2,7 @@ import { useRef, useState } from 'react'
 import { images, src } from '../content/images.js'
 import { Partners } from './Partners.jsx'
 import { SIGNUP_URL, CONTACT_URL } from '../content/links.js'
-
-// Example testimonials. Replace them with real, consented quotes
-// (name, company, city, photo) before going live.
-const testimonials = [
-  {
-    name: 'Bouzara Zakaria',
-    role: 'Producteur de dattes',
-    place: 'Tolga, Biskra',
-    quote:
-      'J’ai publié mes Deglet Nour un lundi. Le jeudi, deux exportateurs m’avaient écrit directement, avec des quantités précises. Avant, il me fallait des semaines et trois intermédiaires pour en arriver là.',
-  },
-  {
-    name: 'Ferhat Abderrahman',
-    role: 'Exportateur de fruits et légumes',
-    place: 'Alger',
-    quote:
-      'Je publie mes besoins d’approvisionnement et ce sont les producteurs qui viennent à moi. J’ai trouvé un nouveau fournisseur d’agrumes en une semaine.',
-  },
-  {
-    name: 'Berkani Abdelkader',
-    role: 'Chambre froide et transport',
-    place: 'Biskra',
-    quote:
-      'Les demandes de devis arrivent avec la quantité, la durée et la température. L’assistant répond aux questions de prix le soir, je confirme le matin.',
-  },
-]
+import { getTestimonials } from '../services/db.ts'
 
 function initials(name) {
   return name
@@ -44,8 +19,8 @@ export function Proof() {
           Ils sont déjà sur la route.
         </h2>
         <div className="proof-grid">
-          {testimonials.map((t, i) => (
-            <figure key={t.name} className={`testimonial testimonial-${i + 1}`} data-reveal>
+          {getTestimonials().map((t, i) => (
+            <figure key={t.id} className={`testimonial testimonial-${i + 1}`} data-reveal>
               <blockquote>
                 <p>{t.quote}</p>
               </blockquote>
@@ -99,7 +74,7 @@ const faq = [
 const FAQ_MS = 420
 const FAQ_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)'
 
-// <details> that opens and closes with a height animation instead of snapping.
+// Animated <details>.
 function FaqItem({ item }) {
   const ref = useRef(null)
   const anim = useRef(null)

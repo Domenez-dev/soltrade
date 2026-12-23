@@ -24,7 +24,6 @@ export function Steps() {
         </h2>
 
         <div className="steps-road" data-reveal>
-          {/* A flat image (rendered from the old inline SVG) so the stop numbers can't be selected as text. */}
           <img className="road" src={roadmap} alt="" width="2680" height="300" draggable="false" />
 
           <ol className="steps-list">

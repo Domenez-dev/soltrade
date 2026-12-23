@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { SIGNUP_URL } from '../content/links.js'
-import { src } from '../content/images.js'
-import { CURRENCY } from './data.js'
-import { estimate, fmt, minQty, plural, tariffLabel } from './catalog.js'
+import { SIGNUP_URL } from '../../content/links.js'
+import { src } from '../../content/images.js'
+import { CURRENCY, estimate, fmt, fmtDateTime, minQty, plural, tariffLabel } from '../../lib/catalog.js'
 import { Availability, FavButton } from './Cards.jsx'
-import { AiTag, AiMark } from '../ai/Assistant.jsx'
-import { summarizeProduct, summarizeProvider, providersForProduct, similarProducts, vendorAutoReply } from '../ai/smart.js'
+import { AiTag, AiMark } from '../../ai/Assistant.jsx'
+import {
+  providersForProduct,
+  similarProducts,
+  summarizeProduct,
+  summarizeProvider,
+  summarizeRequests,
+} from '../../services/ai.ts'
 
-// Side panel built on <dialog>: focus trap, Esc to close and inert page for free.
 export function Drawer({ open, onClose, label, children }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -17,7 +21,6 @@ export function Drawer({ open, onClose, label, children }) {
     if (open && !d.open) d.showModal()
     if (!open && d.open) d.close()
   }, [open])
-  // Back to the top when another item opens in the same panel.
   useEffect(() => {
     ref.current?.scrollTo(0, 0)
   }, [label])
@@ -74,19 +77,17 @@ function AutoReply({ from, text }) {
   )
 }
 
-function RequestForm({ to, itemId, kinds, defaults, onSend }) {
+function RequestForm({ to, kinds, defaults, onSend }) {
   const [kind, setKind] = useState(kinds[0])
-  const [sent, setSent] = useState(null)
+  const [sent, setSent] = useState(false)
   const [answer, setAnswer] = useState(null)
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault()
     const data = Object.fromEntries(new FormData(e.currentTarget))
-    const req = { ...data, kind, itemId }
-    onSend(req)
-    setSent(req)
+    setSent(true)
     setAnswer(null)
-    setTimeout(() => setAnswer(vendorAutoReply(req)), 900)
+    setAnswer(await onSend({ ...data, kind }))
   }
 
   if (sent) {
@@ -102,7 +103,7 @@ function RequestForm({ to, itemId, kinds, defaults, onSend }) {
             <AiMark size={14} /> L’assistant de {to} prépare une réponse…
           </p>
         )}
-        <button type="button" className="btn-ghost" onClick={() => setSent(null)}>
+        <button type="button" className="btn-ghost" onClick={() => setSent(false)}>
           Envoyer une autre demande
         </button>
       </div>
@@ -169,7 +170,7 @@ export function MiniList({ title, items, onOpenItem, tag = 'Recommandé' }) {
   )
 }
 
-// Shown instead of the request form outside the client space (no onSend): contacting needs an account.
+// Replaces the request form when there is no onSend (landing page).
 function SignupToContact({ to }) {
   return (
     <div className="request">
@@ -219,7 +220,7 @@ export function ProductDetail({ product: p, fav, onFav, onSend, onOpenItem }) {
           ['Période', p.period],
           ['Calibre', p.caliber],
           ['Conditionnement', p.packaging],
-          ['Commande minimum', p.minOrder],
+          ['Commande minimum', p.min_order],
           ['Prix indicatif', p.price],
           ['Certifications', p.certifications.join(', ') || 'Aucune'],
         ]}
@@ -227,16 +228,15 @@ export function ProductDetail({ product: p, fav, onFav, onSend, onOpenItem }) {
       <p className="detail-desc">{p.description}</p>
       <RequestForm
         to={p.producer}
-        itemId={p.id}
         kinds={['Devis', 'Renseignements', 'Échantillon']}
         defaults={{
           fields: [
-            { name: 'quantite', label: 'Quantité souhaitée', placeholder: 'ex. 20 t', required: true },
+            { name: 'quantity', label: 'Quantité souhaitée', placeholder: 'ex. 20 t', required: true },
             { name: 'destination', label: 'Pays de destination', placeholder: 'ex. France' },
           ],
           message: `Bonjour, votre lot de ${p.name.toLowerCase()} m’intéresse. Pouvez-vous m’indiquer vos conditions et vos dates de chargement ?`,
         }}
-        onSend={(data) => onSend({ item: p.name, to: p.producer, ...data })}
+        onSend={(data) => onSend({ item_id: p.id, item_name: p.name, recipient: p.producer, ...data })}
       />
       {onOpenItem && <MiniList title="Pour expédier ce lot" items={shipping} onOpenItem={onOpenItem} />}
       {onOpenItem && <MiniList title="Lots similaires" items={similar} onOpenItem={onOpenItem} />}
@@ -336,21 +336,20 @@ export function ProviderDetail({ provider: s, fav, onFav, onSend }) {
         <RequestForm
           key={`${qty}-${duration}`}
           to={s.name}
-          itemId={s.id}
           kinds={['Devis', 'Renseignements']}
           defaults={{
             fields: [
               {
-                name: 'quantite',
+                name: 'quantity',
                 label: 'Quantité',
                 value: unit ? `${qty} ${plural(unit, qty)}${s.tariff.duration ? `, ${duration} ${plural(s.tariff.duration, duration)}` : ''}` : '',
                 required: true,
               },
-              { name: 'date', label: 'À partir du', type: 'date' },
+              { name: 'start_date', label: 'À partir du', type: 'date' },
             ],
             message: `Bonjour, je souhaite un devis pour ${s.category.toLowerCase()}. Pouvez-vous me confirmer vos disponibilités ?`,
           }}
-          onSend={(data) => onSend({ item: s.category, to: s.name, ...data })}
+          onSend={(data) => onSend({ item_id: s.id, item_name: s.category, recipient: s.name, ...data })}
         />
       ) : (
         <SignupToContact to={s.name} />
@@ -371,23 +370,19 @@ export function RequestsList({ requests }) {
         <>
           <div className="ai-summary">
             <AiTag>Résumé IA</AiTag>
-            <p>
-              {requests.length} demande{requests.length > 1 ? 's' : ''} envoyée{requests.length > 1 ? 's' : ''},{' '}
-              {requests.length} réponse{requests.length > 1 ? 's' : ''} automatique{requests.length > 1 ? 's' : ''} reçue
-              {requests.length > 1 ? 's' : ''}. Les vendeurs confirment leurs prix sous 24 h.
-            </p>
+            <p>{summarizeRequests(requests)}</p>
           </div>
           <ol className="requests">
             {requests.map((r) => (
               <li key={r.id}>
                 <p className="requests-top">
-                  <strong>{r.kind}</strong> · {r.item}
-                  <span className="requests-status">Réponse reçue</span>
+                  <strong>{r.kind}</strong> · {r.item_name}
+                  {r.auto_reply && <span className="requests-status">Réponse reçue</span>}
                 </p>
-                <p>À {r.to}</p>
-                {r.quantite && <p className="requests-meta">Quantité : {r.quantite}</p>}
-                <p className="requests-meta">{r.at}</p>
-                <AutoReply from={r.to} text={vendorAutoReply(r)} />
+                <p>À {r.recipient}</p>
+                {r.quantity && <p className="requests-meta">Quantité : {r.quantity}</p>}
+                <p className="requests-meta">{fmtDateTime(r.created_at)}</p>
+                {r.auto_reply && <AutoReply from={r.recipient} text={r.auto_reply} />}
               </li>
             ))}
           </ol>

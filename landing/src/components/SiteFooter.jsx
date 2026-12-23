@@ -77,7 +77,6 @@ export function SiteFooter({ compact = false }) {
               </a>
             </li>
           </ul>
-          {/* The landing page has the languages in its header. */}
           {compact && <LangNav className="footer-lang" />}
         </div>
       </div>

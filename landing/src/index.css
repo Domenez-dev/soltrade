@@ -1,8 +1,4 @@
-/* ------------------------------------------------------------------
-   SolTrade landing, postal palette, navy-led.
-   One family: Archivo. Headings use a slightly wider, heavier cut
-   (width axis), echoing the wide lettering of the logo.
-------------------------------------------------------------------- */
+/* Tokens, base styles and landing page. */
 
 :root {
   /* Palette */
@@ -314,7 +310,7 @@ a {
   object-fit: cover;
   object-position: center 60%;
 }
-/* Navy veil: dense behind the text on the left, lighter on the right so the photo reads. */
+/* Navy veil */
 .hero::before {
   content: '';
   position: absolute;
@@ -365,7 +361,7 @@ a {
   color: rgba(247, 233, 207, 0.6);
 }
 
-/* Postage stamp: perforated edge via mask (solid content-box + holes on the padding). */
+/* Postage stamp: perforated edge via mask */
 .hero-stamp-wrap {
   position: relative;
   justify-self: end;
@@ -498,7 +494,7 @@ a {
   background: var(--red);
 }
 
-/* Audience carousel: the three roles share one grid cell, one is shown at a time. */
+/* Audience carousel: slides share one grid cell */
 .roles-carousel {
   position: relative;
   display: grid;
@@ -572,7 +568,7 @@ a {
   opacity: 0.3;
   cursor: default;
 }
-/* Small role switcher above the slide, one pill per role in its own colour. */
+/* Role switcher */
 .roles-tabs {
   grid-column: 1 / -1;
   justify-self: center;
@@ -656,7 +652,7 @@ a {
 .steps {
   overflow-x: clip;
 }
-/* The road image spans x = -40..1300 of the 1240-wide layout, so it bleeds left like the old SVG did. */
+/* The road image bleeds past the 1240px layout. */
 .road {
   display: block;
   width: calc(100% * 1340 / 1240);
